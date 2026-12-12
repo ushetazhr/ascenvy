@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Tantangan — Ascenvy</title>
+  <meta name="description" content="Tantangan 7 hari dan tantangan kelas. Pilih misi harian, kumpulkan menit bareng kelas, dan lihat progres bersama tanpa mengunggah foto atau data tubuh.">
+  <!-- seo:start (dibuat tools/seo.py; jangan edit manual) -->
+  <link rel="canonical" href="https://ascenvy.pages.dev/tantangan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ascenvy">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Tantangan — Ascenvy">
+  <meta property="og:description" content="Tantangan 7 hari dan tantangan kelas. Pilih misi harian, kumpulkan menit bareng kelas, dan lihat progres bersama tanpa mengunggah foto atau data tubuh.">
+  <meta property="og:url" content="https://ascenvy.pages.dev/tantangan.html">
+  <meta property="og:image" content="https://ascenvy.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ascenvy — latihan dasar lima menit untuk remaja">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tantangan — Ascenvy">
+  <meta name="twitter:description" content="Tantangan 7 hari dan tantangan kelas. Pilih misi harian, kumpulkan menit bareng kelas, dan lihat progres bersama tanpa mengunggah foto atau data tubuh.">
+  <meta name="twitter:image" content="https://ascenvy.pages.dev/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ascenvy.pages.dev/tantangan.html#webpage","url":"https://ascenvy.pages.dev/tantangan.html","name":"Tujuh hari, tujuh alasan kecil buat balik.","description":"Tantangan 7 hari dan tantangan kelas. Pilih misi harian, kumpulkan menit bareng kelas, dan lihat progres bersama tanpa mengunggah foto atau data tubuh.","inLanguage":"id-ID","isPartOf":{"@id":"https://ascenvy.pages.dev/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://ascenvy.pages.dev/"},{"@type":"ListItem","position":2,"name":"Tujuh hari, tujuh alasan kecil buat balik.","item":"https://ascenvy.pages.dev/tantangan.html"}]}]}</script>
+  <!-- seo:end -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261116b">
+  <link rel="stylesheet" href="assets/css/premium.css?v=20261116b">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('gd-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#111814' : '#fbf7ef');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');</script>
+  <style>
+    /* ---------- tantangan.html: sinkron jadwal + tantangan tambahan ---------- */
+    [data-mission-state]:empty { display: none; }
+    /* kartu misi putih di tema terang → status wajib pakai token gelap */
+    html[data-theme='light'] .mission-state--clock { color: var(--ink-soft); }
+    html[data-theme='light'] .mission-state--locked { color: var(--muted); }
+    html[data-theme='light'] .mission-state--done { color: #3f6b00; }
+    /* footer rata bawah: kartu hari ini punya CTA ekstra, link "Lihat jadwal" tetap sejajar */
+    .mission-card__foot { align-items: flex-end; }
+    .mission-state { font-size: 11px; }
+
+    .ch-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .ch-head h2 { max-width: 24ch; }
+    .ch-collection {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-pill);
+      font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    }
+    .ch-collection strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .ch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
+    .ch-tab {
+      border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent;
+      padding: 9px 16px; font: inherit; font-size: 11px; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+      cursor: pointer; transition: background var(--dur-1) ease, color var(--dur-1) ease, border-color var(--dur-1) ease;
+    }
+    .ch-tab:hover { color: var(--ink); border-color: var(--stroke); }
+    .ch-tab[aria-pressed='true'] { background: var(--panel); color: var(--on-panel); border-color: var(--panel); }
+    html[data-theme='dark'] .ch-tab[aria-pressed='true'] { background: var(--lime); color: var(--on-accent); border-color: var(--lime); }
+
+    .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .ch-card {
+      display: flex; flex-direction: column; gap: 12px; padding: 18px;
+      border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+      transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+    }
+    .ch-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); border-color: var(--stroke); }
+    .ch-card[hidden] { display: none; }
+    .ch-card.is-claimed { border-color: rgba(195, 242, 106, .5); }
+    .ch-card__medal { display: grid; place-items: center; padding: 4px 0 2px; }
+    .ch-medal { width: 94px; height: 94px; }
+    .ch-medal--epic { filter: drop-shadow(0 0 10px rgba(195, 242, 106, .38)); }
+    .ch-medal--legendary { filter: drop-shadow(0 0 12px rgba(253, 224, 71, .34)); }
+    .ch-medal--legendary .ch-medal__sweep { animation: chSweep 4.2s cubic-bezier(.5, 0, .5, 1) infinite; }
+
+    .ch-card__tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ch-rarity { font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .ch-card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+    .ch-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+    .ch-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
+    .ch-card__state { color: var(--muted); }
+    .ch-card.is-claimed .ch-card__state { color: var(--lime-deep); }
+    html[data-theme='dark'] .ch-card.is-claimed .ch-card__state { color: var(--lime); }
+    .ch-card .ch-start { margin-top: 2px; width: 100%; justify-content: center; }
+
+    .ch-modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; }
+    .ch-modal[hidden] { display: none; }
+    .ch-modal__scrim { position: absolute; inset: 0; background: rgba(8, 12, 9, .62); backdrop-filter: blur(6px); }
+    .ch-modal__panel {
+      position: relative; z-index: 1; width: min(420px, 100%); max-height: 92vh; overflow: auto;
+      padding: 26px; border-radius: 26px; background: var(--panel); color: var(--on-panel);
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); text-align: center;
+      animation: chIn var(--dur-2) var(--ease-out) both;
+    }
+    .ch-modal__close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: var(--on-panel);
+      font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    .ch-modal__medal { display: grid; place-items: center; margin-bottom: 6px; }
+    .ch-modal__medal .ch-medal { width: 112px; height: 112px; }
+    .ch-modal__eyebrow { margin: 0 0 4px; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+    .ch-modal__panel h2 { margin: 0 0 12px; font-size: 23px; line-height: 1.2; }
+    .ch-modal__steps { margin: 0 auto 18px; padding: 0; list-style: none; display: grid; gap: 7px; max-width: 34ch; text-align: left; }
+    .ch-modal__steps li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.5; opacity: .88; }
+    .ch-modal__steps li::before { content: '↗'; position: absolute; left: 0; color: var(--lime); font-size: 12px; }
+
+    .ch-timer { margin-bottom: 16px; }
+    .ch-timer__label { display: block; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+    .ch-timer strong { display: block; margin: 2px 0 10px; font-size: 46px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--lime); }
+    .ch-timer__bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    .ch-timer__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--lime); transition: width .2s linear; }
+
+    .ch-modal__actions { display: flex; gap: 10px; }
+    .ch-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid transparent;
+      font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: transform var(--dur-1) ease, background var(--dur-1) ease, opacity var(--dur-1) ease;
+    }
+    .ch-btn--lime { background: var(--lime); color: var(--on-accent); }
+    .ch-btn--lime:hover { transform: translateY(-1px); background: var(--lime-deep); }
+    .ch-btn--line { background: transparent; border-color: rgba(255, 255, 255, .26); color: var(--on-panel); }
+    .ch-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .ch-modal__note { margin: 14px 0 0; font-size: 11px; line-height: 1.5; opacity: .55; }
+
+    .ch-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .ch-confetti span {
+      position: absolute; top: 38%; left: 50%; width: 8px; height: 8px; border-radius: 2px;
+      animation: chBurst 1.2s cubic-bezier(.15, .7, .3, 1) forwards;
+    }
+
+    @keyframes chSweep { 0% { transform: translateX(-46px); opacity: 0; } 12% { opacity: .75; } 60%, 100% { transform: translateX(150px); opacity: 0; } }
+    @keyframes chBurst { 0% { transform: translate(-50%, -50%) scale(.6) rotate(0); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 0; } }
+    @keyframes chIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 560px) {
+      .ch-modal__actions { flex-direction: column; }
+      .ch-timer strong { font-size: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ch-card:hover { transform: none; }
+      .ch-medal--legendary .ch-medal__sweep { animation: none; opacity: 0; }
+      .ch-confetti { display: none; }
+      .ch-modal__panel { animation: none; }
+    }
+  </style>
+</head>
+<body data-page="tantangan">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Ascenvy, kembali ke beranda">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M10 22 22 10M14 10h8v8" fill="none" stroke="#C9F65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="brand-word">Ascen<em class="brand-vy">vy</em></span>
+</a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="main-nav__link" href="mulai.html">Mulai di Sini</a>
+        <a class="main-nav__link" href="gerakan.html">Gerakan</a>
+        <a class="main-nav__link" href="jadwal.html">Jadwal</a>
+        <a class="main-nav__link is-active" href="tantangan.html" aria-current="page">Tantangan</a>
+        <a class="main-nav__link" href="progres.html">Progres</a>
+        <a class="main-nav__link" href="keselamatan.html">Keselamatan</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+        <svg class="ico theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6 7.2 7.2M16.8 16.8 18.4 18.4M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ico theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="streak-pill" data-streak-pill href="progres.html" hidden>
+        <span class="streak-pill__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.4 3.2c.5 3-1.2 4.1-2.4 5.4-1.1 1.2-2 2.4-2 4.1a4 4 0 1 0 8 0c0-1.5-.7-2.6-1.5-3.6-.4 1-.9 1.5-1.6 1.9.3-3.2-.1-5.7-.5-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span data-streak-text>0 hari</span>
+      </a>
+      <a class="btn btn--ink btn--sm header-cta" href="index.html#misi">Mulai 5 menit <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Tantangan · 7 hari</p>
+        <h1>Tujuh hari, tujuh alasan kecil buat balik.</h1>
+        <p class="lede">Nggak harus berurutan dan nggak harus sempurna. Pilih satu misi yang paling mungkin hari ini, tandai selesai, lalu lanjut besok. Hari ke-4 sengaja ringan.</p>
+        <div class="page-hero__meta">
+          <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.4 3.2c.5 3-1.2 4.1-2.4 5.4-1.1 1.2-2 2.4-2 4.1a4 4 0 1 0 8 0c0-1.5-.7-2.6-1.5-3.6-.4 1-.9 1.5-1.6 1.9.3-3.2-.1-5.7-.5-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Streak fleksibel</span>
+          <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 19 6v5.3c0 4.2-2.7 7.4-7 9.5-4.3-2.1-7-5.3-7-9.5V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Tanpa bentuk tubuh</span>
+          <span class="meta-pill">Mulai dari 5 menit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--no-top" data-challenge-page>
+      <div class="wrap">
+        <div class="mission-layout">
+          <aside class="mission-summary" aria-label="Ringkasan misi 7 hari">
+            <p class="eyebrow eyebrow--light">Progres misi</p>
+            <div class="mission-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="mission-ring__track" cx="60" cy="60" r="54"></circle>
+                <circle class="mission-ring__bar" cx="60" cy="60" r="54" data-mission-ring></circle>
+              </svg>
+              <div class="mission-ring__center">
+                <strong data-mission-count>0</strong>
+                <span>dari 7 hari</span>
+              </div>
+            </div>
+            <div class="mission-summary__copy">
+              <h2>Misi 7 Hari</h2>
+              <p data-mission-note>Tiap hari terikat tanggalnya. Cukup 5 menit latihan aktif di sesi.html untuk mencentang hari itu secara otomatis.</p>
+            </div>
+            <div class="mini-progress" aria-hidden="true"><span data-mission-bar style="width:0"></span></div>
+            <a class="btn btn--lime" href="index.html#misi">Mulai Misi 5 Menit <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.8v10.4L18 12 9 6.8Z" fill="currentColor"/></svg></a>
+            <button class="mission-reset" type="button" data-reset-mission hidden>Mulai Ulang Tantangan</button>
+          </aside>
+
+          <div class="mission-grid">
+            <article class="mission-card" data-mission-day="1">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 01</span>
+    <span class="tag tag--kaki">Kaki</span>
+  </div>
+  <h3>Mulai ringan</h3>
+  <p>Jalan di tempat 2 menit, lalu squat 2×8.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card" data-mission-day="2">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 02</span>
+    <span class="tag tag--kaki">Kaki</span>
+  </div>
+  <h3>Bokong bangun</h3>
+  <p>Glute bridge 2×12, jeda 30 detik.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card" data-mission-day="3">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 03</span>
+    <span class="tag tag--inti">Inti</span>
+  </div>
+  <h3>Inti stabil</h3>
+  <p>Plank lutut 2×20 detik. Kualitas dulu, bukan waktu.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card mission-card--free" data-mission-day="4">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 04</span>
+    <span class="tag tag--seluruh-tubuh">Recovery</span>
+  </div>
+  <h3>Hari bebas</h3>
+  <p>Jalan santai 10 menit. Atau istirahat total—dua-duanya benar.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card" data-mission-day="5">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 05</span>
+    <span class="tag tag--lengan">Lengan</span>
+  </div>
+  <h3>Dorong &amp; seimbang</h3>
+  <p>Wall push-up 2×10, lalu bird dog 2×6 per sisi.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card" data-mission-day="6">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 06</span>
+    <span class="tag tag--kaki">Kaki</span>
+  </div>
+  <h3>Naik level</h3>
+  <p>Lunge mundur 2×8 per sisi. Pegang kursi kalau perlu.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+<article class="mission-card" data-mission-day="7">
+  <div class="mission-card__top">
+    <span class="mission-card__day">Hari 07</span>
+    <span class="tag tag--seluruh-tubuh">Semua</span>
+  </div>
+  <h3>Tutup minggu</h3>
+  <p>Ulang gerakan favorit 5 menit, lalu isi Cek Gerak.</p>
+  <div class="mission-card__foot">
+    <a class="text-link" href="jadwal.html">Lihat jadwal <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <span class="mission-state" data-mission-state></span>
+  </div>
+</article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ch-section" id="tantangan-tambahan">
+      <div class="wrap">
+        <div class="section-head ch-head">
+          <div>
+            <p class="eyebrow">Tantangan tambahan</p>
+            <h2>Tantangan tambahan &amp; koleksi medal.</h2>
+            <p>Delapan tantangan berjenjang, delapan medal. Timer-nya nyata—medal cuma terbuka kalau kamu benar-benar menyelesaikan waktunya.</p>
+          </div>
+          <p class="ch-collection"><strong data-ch-count>0</strong> / 8 medal terkumpul</p>
+        </div>
+
+        <div class="ch-tabs" role="group" aria-label="Filter tingkat kesulitan">
+          <button class="ch-tab" type="button" data-ch-tab="all" aria-pressed="true">Semua</button>
+          <button class="ch-tab" type="button" data-ch-tab="mudah" aria-pressed="false">Mudah</button>
+          <button class="ch-tab" type="button" data-ch-tab="menengah" aria-pressed="false">Menengah</button>
+          <button class="ch-tab" type="button" data-ch-tab="sulit" aria-pressed="false">Sulit</button>
+          <button class="ch-tab" type="button" data-ch-tab="ekstrem" aria-pressed="false">Ekstrem</button>
+        </div>
+
+        <div class="ch-grid" data-ch-grid></div>
+      </div>
+    </section>
+
+    <div class="ch-modal" data-ch-modal hidden>
+      <div class="ch-modal__scrim" data-ch-close></div>
+      <div class="ch-modal__panel" role="dialog" aria-modal="true" aria-labelledby="ch-modal-title">
+        <button class="ch-modal__close" type="button" data-ch-close aria-label="Tutup modal">×</button>
+        <div class="ch-modal__medal" data-ch-modal-medal></div>
+        <p class="ch-modal__eyebrow" data-ch-modal-eyebrow></p>
+        <h2 id="ch-modal-title" data-ch-modal-title></h2>
+        <ul class="ch-modal__steps" data-ch-modal-steps></ul>
+        <div class="ch-timer">
+          <span class="ch-timer__label">Sisa waktu</span>
+          <strong data-ch-timer>00:00</strong>
+          <div class="ch-timer__bar"><span data-ch-bar></span></div>
+        </div>
+        <div class="ch-modal__actions">
+          <button class="ch-btn ch-btn--lime" type="button" data-ch-toggle>Mulai ▶</button>
+          <button class="ch-btn ch-btn--line" type="button" data-ch-claim disabled>Klaim Medal</button>
+        </div>
+        <p class="ch-modal__note">Timer memakai waktu nyata (Date.now()). Jeda boleh, tapi medal hanya terbuka kalau hitungan selesai sampai 00:00.</p>
+        <div class="ch-confetti" data-ch-confetti aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="section challenge-class" id="kelas">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Tantangan kelas</p>
+          <h2>Gerak bareng kelas, tanpa unggah foto.</h2>
+          <p>Kumpulkan menit bareng teman atau satu kelas. Kode 6 huruf jadi pintu masuknya. Rekap teman ditambahkan manual dari catatan kelas—nggak ada akun, nggak ada bentuk tubuh yang dinilai.</p>
+        </div>
+
+        <div class="class-join" data-class-join>
+          <div class="class-join__intro">
+            <p class="eyebrow eyebrow--light">Fitur 03</p>
+            <h2>Masuk pakai kode dari guru atau teman.</h2>
+            <p>Belum punya kode? Buat baru, lalu bagikan ke grup kelas. Semua yang memakai kode itu bisa mengejar target 100 menit bersama.</p>
+            <div class="class-join__ticket">
+              <strong>GERAK7</strong>
+              <span>contoh kode · 6 huruf/angka</span>
+            </div>
+          </div>
+          <form class="class-join__form" data-class-form>
+            <div class="field">
+              <label for="class-name">Nama panggilan</label>
+              <input class="input" id="class-name" name="nama" type="text" maxlength="20" minlength="2" placeholder="Contoh: Rani" autocomplete="nickname" data-class-name required>
+              <span class="field__hint">Cukup nama panggilan. Nggak perlu nama lengkap.</span>
+            </div>
+            <div class="field">
+              <label for="class-code">Kode kelas</label>
+              <input class="input code-input" id="class-code" name="kode" type="text" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="GERAK7" autocomplete="off" spellcheck="false" data-class-code required>
+              <span class="field__hint">6 huruf atau angka, tanpa spasi.</span>
+            </div>
+            <button class="btn btn--ink btn--block" type="submit">Gabung tantangan kelas <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="text-btn" type="button" data-class-create>Buat kode baru untuk kelasku</button>
+            <p class="class-join__note">Progres kelas dihitung dari menit yang kamu catat di browser ini, ditambah rekap manual teman. Tidak ada server dan tidak ada data yang dikirim.</p>
+          </form>
+        </div>
+
+        <div class="class-dash" data-class-dash hidden>
+          <div class="class-dash__head">
+            <div>
+              <p class="eyebrow eyebrow--light">Tantangan kelas aktif</p>
+              <h2 data-class-greeting>Halo!</h2>
+              <p>Target kelas: <strong data-class-target>100</strong> menit · <span data-class-friend-count>0 teman</span></p>
+            </div>
+            <div class="class-code">
+              <div>
+                <span>Kode kelas</span>
+                <strong data-class-code-label>GERAK7</strong>
+              </div>
+              <button type="button" data-class-copy>Salin</button>
+            </div>
+          </div>
+
+          <div class="class-dash__body">
+            <div class="class-metrics">
+              <div class="class-metric">
+                <span>Menitku</span>
+                <strong><span data-class-mine>0</span> <small>menit</small></strong>
+              </div>
+              <div class="class-metric">
+                <span>Total kelas</span>
+                <strong><span data-class-total>0</span> <small>menit</small></strong>
+              </div>
+              <div class="class-metric">
+                <span>Progres</span>
+                <strong><span data-class-percent>0%</span></strong>
+              </div>
+            </div>
+
+            <div class="class-progress-line">
+              <span data-class-progress-text>0 dari 100 menit</span>
+              <span data-class-remaining>100 menit lagi ke target kelas.</span>
+            </div>
+            <div class="class-progress" aria-hidden="true"><span data-class-bar style="width:0"></span></div>
+
+            <div class="class-toolbar">
+              <button class="btn btn--lime btn--sm" type="button" data-class-invite>Salin tautan undangan <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="btn btn--ghost btn--sm" type="button" data-class-export>Unduh rekap CSV</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-class-leave>Keluar kelas</button>
+            </div>
+
+            <p class="class-note">Cara kerjanya sederhana: setiap sesi yang kamu tandai selesai di situs ini ikut dihitung. Untuk teman, masukkan rekap menit dari catatan kelas atau Google Form. Tidak perlu unggah tangkapan layar.</p>
+
+            <div class="class-friends">
+              <div class="class-friends__head">
+                <h3>Rekap teman</h3>
+                <span>Ditambahkan manual · bukan data resmi</span>
+              </div>
+              <form class="friend-form" data-friend-form>
+                <label class="sr-only" for="friend-name">Nama teman</label>
+                <input class="input" id="friend-name" type="text" maxlength="20" minlength="2" placeholder="Nama teman" data-friend-name required>
+                <label class="sr-only" for="friend-minutes">Menit teman</label>
+                <input class="input" id="friend-minutes" type="number" min="1" max="300" placeholder="Menit" data-friend-minutes required>
+                <button class="btn btn--ink btn--sm" type="submit">Tambah</button>
+              </form>
+              <ul class="friend-list" data-friend-list></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="bento">
+          <article class="bento-card">
+            <div class="bento-head">
+              <span class="tag tag--inti">Streak fleksibel</span>
+              <span class="bento-card__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.4 3.2c.5 3-1.2 4.1-2.4 5.4-1.1 1.2-2 2.4-2 4.1a4 4 0 1 0 8 0c0-1.5-.7-2.6-1.5-3.6-.4 1-.9 1.5-1.6 1.9.3-3.2-.1-5.7-.5-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h2>Bolong sehari? Nggak masalah.</h2>
+            <p>Ada dua hari bebas setiap minggu yang otomatis menjaga streak. Kamu nggak perlu mulai dari nol hanya karena satu hari sibuk.</p>
+            <a class="text-link" href="progres.html">Lihat progres &amp; lencana <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head">
+              <span class="tag tag--lengan">Adil &amp; aman</span>
+              <span class="bento-card__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 19 6v5.3c0 4.2-2.7 7.4-7 9.5-4.3-2.1-7-5.3-7-9.5V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h2>Yang dihitung menit, bukan bentuk.</h2>
+            <p>Tantangan kelas tidak memakai foto, berat badan, atau lingkar perut. Semua orang bisa ikut tanpa merasa tubuhnya dinilai.</p>
+            <a class="text-link" href="keselamatan.html">Baca panduan keselamatan <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Ascenvy, kembali ke beranda">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M10 22 22 10M14 10h8v8" fill="none" stroke="#C9F65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="brand-word">Ascen<em class="brand-vy">vy</em></span>
+</a>
+      <p>Mulai dari 5 menit. Tanpa alat, tanpa akun, tanpa drama.</p>
+      <span class="footer-chip">Gratis · tanpa alat</span>
+    </div>
+    <nav class="footer-col" aria-label="Jelajahi">
+      <h2>Jelajahi</h2>
+      <a href="mulai.html">Mulai di Sini</a>
+      <a href="gerakan.html">Katalog gerakan</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+    </nav>
+    <nav class="footer-col" aria-label="Bantuan">
+      <h2>Bantuan</h2>
+      <a href="keselamatan.html">Keselamatan</a>
+      <a href="keselamatan.html#faq">FAQ</a>
+      <a href="keselamatan.html#kontak">Kontak</a>
+      <a href="keselamatan.html#tentang">Tentang situs</a>
+    </nav>
+    <div class="footer-col footer-col--note">
+      <h2>Ingat</h2>
+      <p>Situs ini untuk edukasi kebugaran dasar, bukan pengganti saran medis. Berhenti kalau nyeri, pusing, atau sesak.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-year>2026</span> Ascenvy. Dibuat untuk remaja 13–17 tahun.</p>
+    <p>Dibangun dengan HTML, CSS, dan JavaScript. Tanpa iklan.</p>
+  </div>
+</footer>
+  <nav class="bottom-nav" aria-label="Navigasi cepat">
+  <div class="bottom-nav__inner">
+    <a class="bottom-nav__item" href="index.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5h-6V20H4v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav__item" href="gerakan.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span>Gerakan</span>
+    </a>
+    <a class="bottom-nav__item is-active" href="tantangan.html" aria-current="page">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4m0 1h11l-2 3.5L17 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Tantangan</span>
+    </a>
+    <a class="bottom-nav__item" href="progres.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7.5" y="12" width="3" height="5" rx="1" fill="currentColor"/><rect x="13" y="8" width="3" height="9" rx="1" fill="currentColor"/><rect x="18" y="5.5" width="2.2" height="11.5" rx="1" fill="currentColor" opacity=".45"/></svg></span>
+      <span>Progres</span>
+    </a>
+  </div>
+</nav>
+
+  <script src="assets/js/data.js?v=20261116e" defer></script>
+  <script src="assets/js/theme.js?v=20261116e" defer></script>
+  <script src="assets/js/core.js?v=20261116e" defer></script>
+  <script src="assets/js/library.js?v=20261116e" defer></script>
+  <script src="assets/js/mw-data.js?v=20261116e" defer></script>
+  <script src="assets/js/mw-schedule.js?v=20261116e" defer></script>
+  <script src="assets/js/challenge.js?v=20261116f" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 1. kartu hari 01–07 mengikuti jadwal.html ---------- */
+    const JENIS = {
+      push:  { label: 'Push',      tag: 'tag--lengan' },
+      pull:  { label: 'Pull',      tag: 'tag--lengan' },
+      upper: { label: 'Upper',     tag: 'tag--lengan' },
+      kaki:  { label: 'Kaki',      tag: 'tag--kaki' },
+      lower: { label: 'Lower',     tag: 'tag--kaki' },
+      full:  { label: 'Full Body', tag: 'tag--seluruh-tubuh' },
+      rest:  { label: 'Rest',      tag: 'tag--inti' }
+    };
+
+    function moveName(slug) {
+      try {
+        const m = window.MW_SCHED && window.MW_SCHED.getMovement ? window.MW_SCHED.getMovement(slug) : null;
+        return m && m.nama ? m.nama : slug;
+      } catch (e) { return slug; }
+    }
+
+    function daySummary(day) {
+      if (!day) return '';
+      if (day.jenis === 'rest') return 'Recovery: jalan santai 10 menit atau istirahat total—dua-duanya benar.';
+      const list = Array.isArray(day.list) ? day.list : [];
+      if (!list.length) return 'Belum ada gerakan. Atur dulu di halaman jadwal.';
+      const items = list.map(function (e) { return moveName(e.slug) + ' ' + e.sets + '×' + e.reps; });
+      return items.slice(0, 3).join(', ') + (items.length > 3 ? ', +' + (items.length - 3) + ' gerakan lain' : '') + '.';
+    }
+
+    function syncDays() {
+      let sch = null;
+      try {
+        sch = window.MW_SCHED && window.MW_SCHED.getSchedule ? window.MW_SCHED.getSchedule() : null;
+      } catch (e) { sch = null; }
+      if (!sch || !Array.isArray(sch.days)) return;
+
+      sch.days.forEach(function (day, i) {
+        const card = document.querySelector('[data-mission-day="' + (i + 1) + '"]');
+        if (!card) return;
+        const info = JENIS[day.jenis] || JENIS.rest;
+
+        const h3 = card.querySelector('h3');
+        if (h3 && day.nama) h3.textContent = day.nama;
+
+        const tag = card.querySelector('.tag');
+        if (tag) { tag.textContent = info.label; tag.className = 'tag ' + info.tag; }
+
+        const p = card.querySelector('p');
+        if (p) p.textContent = daySummary(day);
+      });
+    }
+
+    /* ---------- 2. tantangan tambahan + koleksi medal ---------- */
+    const DATA = [
+      { id: 'mobilitas', nama: 'Pemanasan Mobilitas Pagi', detik: 120, label: '2 Menit', tier: 'mudah', rarity: 'common',
+        desc: 'Putaran sendi dari leher sampai pinggul, tanpa ditahan lama.',
+        steps: ['Leher & bahu 30 dtk', 'Cat-cow 8 repetisi', 'Hip circle 10 per arah', 'Leg swing 10 per kaki'] },
+      { id: 'wallsit', nama: 'Wall Sit Stabil', detik: 45, label: '45 Detik', tier: 'mudah', rarity: 'common',
+        desc: 'Punggung menempel dinding, lutut 90°, napas tetap tenang.',
+        steps: ['Punggung rata ke dinding', 'Lutut 90°, tepat di atas mata kaki', 'Tahan tanpa menahan napas'] },
+      { id: 'plank', nama: 'Plank Core Kontrol', detik: 90, label: '90 Detik', tier: 'menengah', rarity: 'rare',
+        desc: 'Plank penuh dengan pinggul netral—kontrol lebih penting dari durasi.',
+        steps: ['Siku tepat di bawah bahu', 'Pinggul netral, jangan naik', 'Napas 4 hitung, jangan ditahan'] },
+      { id: 'squat50', nama: '50 Squat Tanpa Henti', detik: 150, label: '2,5 Menit', tier: 'menengah', rarity: 'rare',
+        desc: 'Lima puluh repetisi tempo stabil, tumit menempel lantai.',
+        steps: ['50 squat, boleh dipecah 5×10', 'Dada tegak, lutut searah kaki', 'Jeda maksimal 15 dtk antar set'] },
+      { id: 'pushup', nama: 'Push-Up Endurance', detik: 120, label: '2 Menit', tier: 'sulit', rarity: 'epic',
+        desc: 'Push-up terus-menerus dengan teknik bersih. Versi lutut dihitung.',
+        steps: ['Pilih variasi: lutut atau penuh', 'Turun 2 dtk, naik 2 dtk', 'Berhenti kalau pinggul turun duluan'] },
+      { id: 'hollow', nama: 'Hollow & Superman Hold', detik: 180, label: '3 Menit', tier: 'sulit', rarity: 'epic',
+        desc: 'Bolak-balik hollow hold dan superman, masing-masing 20 detik.',
+        steps: ['Hollow hold 20 dtk', 'Langsung superman 20 dtk', 'Ulangi tanpa jeda panjang'] },
+      { id: 'tabata', nama: 'Tabata Kardio Tanpa Alat', detik: 240, label: '4 Menit', tier: 'ekstrem', rarity: 'legendary',
+        desc: 'Delapan ronde 20 detik kerja, 10 detik istirahat.',
+        steps: ['Pilih satu gerakan: jumping jack atau high knee', '20 dtk kerja, 10 dtk istirahat', '8 ronde, total 4 menit'] },
+      { id: 'gauntlet', nama: 'Ascenvy Full-Body Gauntlet', detik: 300, label: '5 Menit', tier: 'ekstrem', rarity: 'legendary',
+        desc: 'Lima menit nonstop: squat, push-up, mountain climber, bridge, plank.',
+        steps: ['1 menit squat', '1 menit push-up', '1 menit mountain climber', '1 menit glute bridge', '1 menit plank'] }
+    ];
+
+    const TIER = { mudah: 'Mudah', menengah: 'Menengah', sulit: 'Sulit', ekstrem: 'Ekstrem' };
+    const RARITY = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+    const KEY = 'ascenvy_challenge_medals';
+
+    function readMedals() {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY) || '[]');
+        return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }) : [];
+      } catch (e) { return []; }
+    }
+    function saveMedals(list) {
+      try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage penuh/diblokir */ }
+    }
+
+    function medalSvg(c) {
+      const uid = 'cm-' + c.id;
+      const P = {
+        common: ['#CD7F32', '#7C3F18', '#2A1608', '#E9B27A'],
+        rare: ['#E2E8F0', '#64748B', '#1A2129', '#F8FAFC'],
+        epic: ['#C3F26A', '#5F8C22', '#121714', '#E4FFB0'],
+        legendary: ['#FDE047', '#D97706', '#33230A', '#FFF6B8']
+      }[c.rarity];
+
+      const defs =
+        '<linearGradient id="' + uid + '-r" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="' + P[0] + '"/><stop offset=".55" stop-color="' + P[3] + '"/>' +
+          '<stop offset="1" stop-color="' + P[1] + '"/></linearGradient>' +
+        '<radialGradient id="' + uid + '-c" cx=".35" cy=".3" r=".85">' +
+          '<stop offset="0" stop-color="' + P[2] + '"/><stop offset="1" stop-color="#070B08"/></radialGradient>' +
+        '<clipPath id="' + uid + '-k"><circle cx="60" cy="60" r="42"/></clipPath>';
+
+      let frame;
+      if (c.rarity === 'rare') {
+        frame = '<polygon points="108,80 80,108 40,108 12,80 12,40 40,12 80,12 108,40" fill="none" stroke="url(#' + uid + '-r)" stroke-width="4.4"/>' +
+                '<circle cx="60" cy="60" r="44" fill="none" stroke="' + P[0] + '" stroke-opacity=".3" stroke-width="1.2"/>';
+      } else {
+        frame = '<circle cx="60" cy="60" r="52" fill="none" stroke="url(#' + uid + '-r)" stroke-width="5"/>' +
+                '<circle cx="60" cy="60" r="45" fill="none" stroke="' + P[3] + '" stroke-opacity=".42" stroke-width="1.4"/>';
+      }
+
+      let emblem;
+      if (c.rarity === 'rare') {
+        emblem = '<path d="m60 36 7.2 14.7 16.2 2.4-11.7 11.4 2.8 16.1L60 73.1l-14.5 7.5 2.8-16.1-11.7-11.4 16.2-2.4L60 36Z" fill="' + P[0] + '" fill-opacity=".92"/>';
+      } else if (c.rarity === 'legendary') {
+        emblem = '<path d="M38 74V48l11 9 11-18 11 18 11-9v26H38Z" fill="' + P[0] + '" fill-opacity=".92"/>' +
+                 '<path d="M38 82h44" stroke="' + P[3] + '" stroke-width="3" stroke-linecap="round"/>' +
+                 '<path d="M23 27l8-6 4 10-12-4Z" fill="' + P[0] + '" opacity=".65"/>';
+      } else {
+        emblem = '<g fill="none" stroke="url(#' + uid + '-r)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+                 '<path d="M43 77 77 43"/><path d="M50 43h27v27"/></g>';
+      }
+
+      const sweep = c.rarity === 'legendary'
+        ? '<g transform="rotate(18 60 60)" clip-path="url(#' + uid + '-k)"><rect class="ch-medal__sweep" x="-30" y="-12" width="20" height="144" fill="#FFFFFF" opacity=".6"/></g>'
+        : '';
+
+      return '<svg class="ch-medal ch-medal--' + c.rarity + '" viewBox="0 0 120 120" role="img" aria-label="Medal ' + c.nama + ' tingkat ' + RARITY[c.rarity] + '">' +
+        '<defs>' + defs + '</defs>' + frame +
+        '<circle cx="60" cy="60" r="42" fill="url(#' + uid + '-c)"/>' +
+        '<circle cx="60" cy="60" r="35" fill="none" stroke="' + P[0] + '" stroke-opacity=".22" stroke-width="1"/>' +
+        emblem + sweep + '</svg>';
+    }
+
+    function cardHtml(c, unlocked) {
+      return '<article class="ch-card' + (unlocked ? ' is-claimed' : '') + '" data-challenge="' + c.id + '" data-tier="' + c.tier + '">' +
+        '<div class="ch-card__medal">' + medalSvg(c) + '</div>' +
+        '<div class="ch-card__tags"><span class="tag">' + TIER[c.tier] + '</span><span class="ch-rarity">' + RARITY[c.rarity] + '</span></div>' +
+        '<h3>' + c.nama + '</h3><p>' + c.desc + '</p>' +
+        '<div class="ch-card__meta"><span>' + c.label + '</span><span class="ch-card__state">' + (unlocked ? 'Medal terbuka ✓' : 'Belum dibuka') + '</span></div>' +
+        '<button class="btn btn--lime ch-start" type="button" data-ch-open="' + c.id + '">' + (unlocked ? 'Lihat Medal' : 'Mulai Tantangan ▶') + '</button>' +
+        '</article>';
+    }
+
+    const grid = document.querySelector('[data-ch-grid]');
+    const countEl = document.querySelector('[data-ch-count]');
+    const modal = document.querySelector('[data-ch-modal]');
+    const el = {
+      medal: document.querySelector('[data-ch-modal-medal]'),
+      eyebrow: document.querySelector('[data-ch-modal-eyebrow]'),
+      title: document.querySelector('[data-ch-modal-title]'),
+      steps: document.querySelector('[data-ch-modal-steps]'),
+      timer: document.querySelector('[data-ch-timer]'),
+      bar: document.querySelector('[data-ch-bar]'),
+      toggle: document.querySelector('[data-ch-toggle]'),
+      claim: document.querySelector('[data-ch-claim]'),
+      confetti: document.querySelector('[data-ch-confetti]')
+    };
+    let medals = readMedals();
+    let filter = 'all';
+    let cur = null, total = 0, left = 0, endAt = 0, clock = null;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function renderTime() {
+      if (!el.timer) return;
+      const s = Math.ceil(left / 1000);
+      el.timer.textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+      el.bar.style.width = (total ? (1 - left / total) * 100 : 0) + '%';
+    }
+    function stopClock() { if (clock) { clearInterval(clock); clock = null; } }
+
+    function paint() {
+      if (!grid) return;
+      grid.innerHTML = DATA.map(function (c) { return cardHtml(c, medals.indexOf(c.id) > -1); }).join('');
+      applyFilter();
+      if (countEl) countEl.textContent = medals.length;
+    }
+    function applyFilter() {
+      if (!grid) return;
+      Array.prototype.forEach.call(grid.querySelectorAll('.ch-card'), function (card) {
+        card.hidden = filter !== 'all' && card.getAttribute('data-tier') !== filter;
+      });
+    }
+
+    function setFinished() {
+      left = 0; stopClock(); renderTime();
+      el.toggle.textContent = 'Selesai ✓';
+      el.toggle.disabled = true;
+      const owned = cur && medals.indexOf(cur.id) > -1;
+      el.claim.disabled = !!owned;
+      el.claim.textContent = owned ? 'Sudah diklaim' : 'Klaim Medal';
+    }
+
+    function runClock() {
+      if (!cur || left <= 0) return;
+      endAt = Date.now() + left;
+      el.toggle.textContent = 'Jeda ⏸';
+      stopClock();
+      clock = setInterval(function () {
+        left = Math.max(0, endAt - Date.now());
+        renderTime();
+        if (left === 0) setFinished();
+      }, 200);
+      renderTime();
+    }
+
+    function openChallenge(id) {
+      const c = DATA.filter(function (x) { return x.id === id; })[0];
+      if (!c || !modal) return;
+      cur = c; total = c.detik * 1000; left = total; stopClock();
+      const owned = medals.indexOf(c.id) > -1;
+
+      el.medal.innerHTML = medalSvg(c);
+      el.eyebrow.textContent = TIER[c.tier] + ' · ' + RARITY[c.rarity] + ' · ' + c.label;
+      el.title.textContent = c.nama;
+      el.steps.innerHTML = c.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+      el.toggle.disabled = false;
+      el.toggle.textContent = 'Mulai ▶';
+      el.claim.disabled = true;
+      el.claim.textContent = owned ? 'Sudah diklaim' : 'Klaim Medal';
+      el.confetti.innerHTML = '';
+      renderTime();
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      el.toggle.focus();
+    }
+
+    function closeModal() {
+      stopClock();
+      if (modal) modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function burst() {
+      if (!el.confetti) return;
+      const colors = ['#C3F26A', '#F08A6C', '#FDE047', '#E2E8F0'];
+      let html = '';
+      for (let i = 0; i < 42; i++) {
+        const a = (Math.PI * 2 * i) / 42 + Math.random() * 0.4;
+        const r = 90 + Math.random() * 130;
+        html += '<span style="background:' + colors[i % colors.length] +
+          ';--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r) + 'px;--rot:' +
+          Math.round(Math.random() * 520 - 260) + 'deg;animation-delay:' + Math.round(Math.random() * 120) + 'ms"></span>';
+      }
+      el.confetti.innerHTML = html;
+      setTimeout(function () { if (el.confetti) el.confetti.innerHTML = ''; }, 1800);
+    }
+
+    function claim() {
+      if (!cur || left > 0) return;
+      if (medals.indexOf(cur.id) === -1) { medals.push(cur.id); saveMedals(medals); }
+      el.claim.disabled = true;
+      el.claim.textContent = 'Sudah diklaim';
+      paint();
+      burst();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-tab]'), function (tab) {
+      tab.addEventListener('click', function () {
+        filter = tab.getAttribute('data-ch-tab');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-ch-tab]'), function (t) {
+          t.setAttribute('aria-pressed', String(t === tab));
+        });
+        applyFilter();
+      });
+    });
+
+    if (grid) {
+      grid.addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-ch-open]');
+        if (btn) openChallenge(btn.getAttribute('data-ch-open'));
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-close]'), function (b) {
+      b.addEventListener('click', closeModal);
+    });
+
+    if (el.toggle) {
+      el.toggle.addEventListener('click', function () {
+        if (!cur) return;
+        if (clock) { left = Math.max(0, endAt - Date.now()); stopClock(); el.toggle.textContent = 'Lanjut ▶'; }
+        else runClock();
+      });
+    }
+    if (el.claim) el.claim.addEventListener('click', claim);
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+
+    function init() { syncDays(); paint(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "slug": "jalan-cepat",
+  "name": "Jalan Cepat 10 Menit",
+  "subtitle": "Kardio paling sederhana",
+  "category": "Seluruh Tubuh",
+  "level": "Pemula",
+  "minutes": 10,
+  "dose": "1 sesi 10 menit",
+  "focus": "Jantung & mood",
+  "equipment": "Sepatu nyaman",
+  "youtube": "",
+  "goal": "Menambah aktivitas harian dengan intensitas ringan-sedang yang bisa dilakukan di mana saja, tanpa alat dan tanpa hitungan rumit.",
+  "steps": [
+    "Mulai dengan 2 menit jalan santai di tempat atau di sekitar rumah.",
+    "Tambah kecepatan sampai napas naik, tapi kamu masih bisa bicara satu kalimat.",
+    "Ayunkan lengan santai, pandangan ke depan, bahu rileks.",
+    "Pertahankan 8 menit, lalu melambat 2 menit untuk menutup sesi.",
+    "Pilih area aman dan sepatu nyaman. Beri tahu orang di rumah kalau keluar."
+  ],
+  "mistakes": [
+    "Terlalu cepat sampai tidak bisa bicara—turunkan kecepatan.",
+    "Menunduk melihat HP sepanjang jalan—angkat pandangan.",
+    "Lupa minum atau memakai sepatu tidak nyaman.",
+    "Memilih jalur gelap, sepi, atau ramai kendaraan."
+  ],
+  "tips": [
+    "Bisa dilakukan di lorong rumah atau halaman.",
+    "Ajak teman atau keluarga agar lebih aman dan seru.",
+    "Berhenti jika nyeri dada, pusing berat, atau sesak yang tidak pulih."
+  ],
+  "quiz": [
+    "Aku masih bisa bicara saat jalan cepat.",
+    "Pandanganku ke depan, bukan ke HP.",
+    "Aku memilih jalur yang aman."
+  ],
+  "safety": "Jangan berjalan cepat di area gelap atau berbahaya. Berhenti dan cari bantuan jika nyeri dada atau sesak berat."
+}

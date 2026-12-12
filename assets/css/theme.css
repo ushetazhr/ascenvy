@@ -1,0 +1,221 @@
+/* =========================================================
+   theme.css — lapisan tema (mode gelap lembut)
+   Dimuat paling akhir lewat CSS_ORDER di tools/build.mjs.
+   Isinya hanya override; mode terang tetap memakai :root base.css.
+   ========================================================= */
+
+/* ---------- 1. palet mode gelap ---------- */
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* kanvas: hijau-arang lembut, bukan hitam pekat */
+  --paper: #1b201d;
+  --paper-2: #202621;
+  --surface: #232925;
+
+  /* teks: putih gading keabu-hijauan, bukan #fff */
+  --ink: #dce2d9;
+  --ink-soft: #bdc6ba;
+  --muted: #98a59a;
+  --ink-rgb: 220, 226, 217;
+
+  --panel: #262e29;
+  --on-panel: #e7ece3;
+  --on-accent: #16201a;
+
+  --stroke: rgba(226, 233, 222, 0.22);
+  --shadow-rgb: 0, 0, 0;
+  --shadow-hard-color: rgba(0, 0, 0, 0.58);
+
+  --header-bg: rgba(27, 32, 29, 0.86);
+  --nav-bg: rgba(35, 41, 37, 0.96);
+
+  /* aksen: lime diturunkan agar tidak menyala di latar gelap */
+  --lime: #a9d45f;
+  --lime-deep: #93bf4c;
+  --lime-soft: #26301e;
+  --orange: #e08a63;
+  --orange-soft: #35241d;
+  --sky: #1e2d36;
+  --lilac: #272236;
+  --red: #e08a72;
+  --green: #83c9a1;
+}
+
+/* ---------- 2. peralihan warna yang halus ---------- */
+
+html[data-theme] body,
+html[data-theme] .site-header,
+html[data-theme] .bottom-nav,
+html[data-theme] .site-footer,
+html[data-theme] .movement-card,
+html[data-theme] .mission-card,
+html[data-theme] .cat-tile,
+html[data-theme] .card,
+html[data-theme] .panel {
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] * {
+    transition: none !important;
+  }
+}
+
+/* ---------- 3. permukaan aksen besar: diredupkan di mode gelap ---------- */
+
+html[data-theme='dark'] .stats-band,
+html[data-theme='dark'] .bento-card--safety,
+html[data-theme='dark'] .streak-hero {
+  background: #232c1e;
+  border-color: rgba(169, 212, 95, 0.22);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .hero__blob {
+  background: rgba(169, 212, 95, 0.1);
+}
+
+/* ---------- 4. teks di atas isian lime tetap gelap ---------- */
+
+html[data-theme='dark'] ::selection,
+html[data-theme='dark'] .btn--lime,
+html[data-theme='dark'] .btn--lime:hover,
+html[data-theme='dark'] .toast__ico,
+html[data-theme='dark'] .toast--warn .toast__ico,
+html[data-theme='dark'] .save-btn[aria-pressed='true'],
+html[data-theme='dark'] .bottom-nav__item.is-active .bottom-nav__icon,
+html[data-theme='dark'] .sp-list li.is-done .sp-check,
+html[data-theme='dark'] .misi-card__tag,
+html[data-theme='dark'] .week-day.is-done,
+html[data-theme='dark'] .resume-card__icon,
+html[data-theme='dark'] .movement-card:hover .movement-card__go,
+html[data-theme='dark'] .video-card__label,
+html[data-theme='dark'] .video-card__play,
+html[data-theme='dark'] .step-list__num,
+html[data-theme='dark'] .mark-list--check li::before,
+html[data-theme='dark'] .session-done__ico,
+html[data-theme='dark'] .next-card__cta,
+html[data-theme='dark'] .progress-continue__ico,
+html[data-theme='dark'] .class-code button:hover,
+html[data-theme='dark'] .start-step__num,
+html[data-theme='dark'] .status-list li.is-done .status-dot {
+  color: var(--on-accent);
+}
+
+/* ---------- 5. detail komponen ---------- */
+
+html[data-theme='dark'] .site-header {
+  border-bottom-color: var(--line);
+}
+
+html[data-theme='dark'] .bottom-nav {
+  border-color: var(--line);
+}
+
+/* bayangan keras untuk kartu yang menonjol dibuat tipis, bukan blok hitam */
+html[data-theme='dark'] .movement-card:hover,
+html[data-theme='dark'] .cat-tile:hover,
+html[data-theme='dark'] .btn--ink:hover {
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--stroke);
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] img,
+html[data-theme='dark'] video {
+  filter: brightness(0.92) contrast(0.98);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #3a453e;
+  border-radius: 99px;
+  border: 3px solid var(--paper);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: #4a564e;
+}
+
+/* ---------- 6. tombol pengalih tema ---------- */
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border: 1.5px solid var(--stroke);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow-hard-color);
+  cursor: pointer;
+  transition: background-color 0.28s ease, color 0.28s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow-hard-color);
+}
+
+.theme-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow-hard-color);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.theme-toggle__sun {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-toggle__sun {
+  display: block;
+}
+
+html[data-theme='dark'] .theme-toggle__moon {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}

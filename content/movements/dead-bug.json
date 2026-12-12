@@ -1,0 +1,37 @@
+{
+  "slug": "dead-bug",
+  "name": "Dead Bug",
+  "subtitle": "Kontrol inti, punggung tenang",
+  "category": "Inti",
+  "level": "Pemula",
+  "minutes": 5,
+  "dose": "2 set × 8 per sisi",
+  "focus": "Inti dalam",
+  "equipment": "Matras atau handuk",
+  "youtube": "",
+  "goal": "Melatih inti dalam dan kontrol punggung dengan gerakan lambat yang terkontrol—tanpa beban pada leher atau pinggang.",
+  "steps": [
+    "Berbaring telentang. Angkat lengan lurus ke langit-langit dan tekuk lutut 90 derajat di atas pinggul.",
+    "Tekan punggung bawah ke lantai dan kencangkan perut. Ini posisi awalnya.",
+    "Perlahan turunkan satu tangan ke belakang kepala dan kaki berlawanan ke depan—hanya sejauh punggung tetap menempel.",
+    "Kembali ke tengah, lalu ganti sisi. Lakukan 8 kali per sisi, 2 set.",
+    "Kalau punggung mulai melengkung, kecilkan gerakan atau gerakkan satu anggota tubuh saja."
+  ],
+  "mistakes": [
+    "Punggung bawah terangkat—kurangi rentang gerak.",
+    "Menahan napas—bernapas pelan dan teratur.",
+    "Gerakan terlalu cepat—perlambat dan kontrol setiap arah.",
+    "Leher tegang—letakkan kepala di lantai atau bantal tipis."
+  ],
+  "tips": [
+    "Letakkan satu tangan di perut untuk merasakan apakah punggung tetap stabil.",
+    "Mulai dari menggerakkan kaki saja, lalu tambahkan tangan.",
+    "Berhenti jika punggung terasa nyeri, bukan sekadar bekerja."
+  ],
+  "quiz": [
+    "Punggung bawahku tetap menempel lantai.",
+    "Gerakanku lambat dan terkontrol.",
+    "Aku bernapas teratur."
+  ],
+  "safety": "Berhenti jika punggung bawah nyeri. Jangan memaksa menurunkan kaki lebih rendah sampai punggung melengkung."
+}

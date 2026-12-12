@@ -1,0 +1,37 @@
+{
+  "slug": "mountain-climber",
+  "name": "Mountain Climber",
+  "subtitle": "Napas naik, badan bergerak",
+  "category": "Seluruh Tubuh",
+  "level": "Menengah",
+  "minutes": 5,
+  "dose": "3 × 20 detik",
+  "focus": "Kardio & inti",
+  "equipment": "Matras",
+  "youtube": "",
+  "goal": "Menaikkan detak jantung sambil melatih inti dan koordinasi. Versi lambat tetap bermanfaat dan lebih mudah dikontrol.",
+  "steps": [
+    "Mulai dari plank tinggi: tangan di bawah bahu, badan lurus, perut kencang.",
+    "Tarik satu lutut ke arah dada tanpa mengubah posisi punggung.",
+    "Kembalikan kaki, lalu langsung tarik lutut lainnya—bergantian seperti berlari di tempat.",
+    "Mulai lambat selama 20 detik, istirahat 20 detik. Ulangi 3 kali.",
+    "Berhenti kalau pinggul naik-turun atau punggung mulai melengkung."
+  ],
+  "mistakes": [
+    "Pinggul terlalu tinggi—turunkan sampai badan lurus.",
+    "Tangan terlalu jauh ke depan—letakkan di bawah bahu.",
+    "Menahan napas—bernapas pendek dan teratur.",
+    "Terlalu cepat sampai teknik rusak—perlambat, tetap bertenaga."
+  ],
+  "tips": [
+    "Versi lambat: tarik lutut, tahan sebentar, ganti kaki.",
+    "Letakkan tangan di kursi untuk versi lebih mudah.",
+    "Gunakan matras agar telapak tangan tidak licin."
+  ],
+  "quiz": [
+    "Punggungku tetap lurus.",
+    "Pinggulku tidak naik-turun.",
+    "Aku tetap bernapas meski gerak cepat."
+  ],
+  "safety": "Berhenti jika sesak berlebihan, pusing, atau nyeri pergelangan tangan. Jangan lanjut saat teknik mulai berantakan."
+}

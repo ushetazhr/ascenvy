@@ -1,0 +1,73 @@
+{
+  "classGoalMinutes": 100,
+  "misi": {
+    "title": "Misi 5 Menit",
+    "minutes": 5,
+    "totalSeconds": 300,
+    "steps": [
+      { "label": "Jalan di tempat", "seconds": 60, "hint": "Pemanasan" },
+      { "label": "Squat dasar", "seconds": 120, "hint": "2 set × 8" },
+      { "label": "Plank lutut", "seconds": 60, "hint": "2 × 20 detik" },
+      { "label": "Napas & peregangan", "seconds": 60, "hint": "Pendinginan" }
+    ]
+  },
+  "missions": [
+    {
+      "day": 1,
+      "title": "Mulai ringan",
+      "tag": "Kaki",
+      "task": "Jalan di tempat 2 menit, lalu squat 2×8.",
+      "slug": "squat-dasar",
+      "minutes": 5
+    },
+    {
+      "day": 2,
+      "title": "Bokong bangun",
+      "tag": "Kaki",
+      "task": "Glute bridge 2×12, jeda 30 detik.",
+      "slug": "glute-bridge",
+      "minutes": 6
+    },
+    {
+      "day": 3,
+      "title": "Inti stabil",
+      "tag": "Inti",
+      "task": "Plank lutut 2×20 detik. Kualitas dulu, bukan waktu.",
+      "slug": "plank-lutut",
+      "minutes": 4
+    },
+    {
+      "day": 4,
+      "title": "Hari bebas",
+      "tag": "Recovery",
+      "task": "Jalan santai 10 menit. Atau istirahat total—dua-duanya benar.",
+      "slug": "jalan-cepat",
+      "minutes": 10,
+      "free": true
+    },
+    {
+      "day": 5,
+      "title": "Dorong & seimbang",
+      "tag": "Lengan",
+      "task": "Wall push-up 2×10, lalu bird dog 2×6 per sisi.",
+      "slug": "wall-push-up",
+      "minutes": 5
+    },
+    {
+      "day": 6,
+      "title": "Naik level",
+      "tag": "Kaki",
+      "task": "Lunge mundur 2×8 per sisi. Pegang kursi kalau perlu.",
+      "slug": "lunge-mundur",
+      "minutes": 7
+    },
+    {
+      "day": 7,
+      "title": "Tutup minggu",
+      "tag": "Semua",
+      "task": "Ulang gerakan favorit 5 menit, lalu isi Cek Gerak.",
+      "slug": "squat-dasar",
+      "minutes": 5
+    }
+  ]
+}

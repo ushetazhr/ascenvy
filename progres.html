@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Progres — Ascenvy</title>
+  <meta name="description" content="Lihat streak, menit, lencana, riwayat sesi, dan playlist gerakanmu. Semua tersimpan di browser—tanpa akun dan tanpa data tubuh.">
+  <!-- seo:start (dibuat tools/seo.py; jangan edit manual) -->
+  <link rel="canonical" href="https://ascenvy.pages.dev/progres.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ascenvy">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Progres — Ascenvy">
+  <meta property="og:description" content="Lihat streak, menit, lencana, riwayat sesi, dan playlist gerakanmu. Semua tersimpan di browser—tanpa akun dan tanpa data tubuh.">
+  <meta property="og:url" content="https://ascenvy.pages.dev/progres.html">
+  <meta property="og:image" content="https://ascenvy.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ascenvy — latihan dasar lima menit untuk remaja">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Progres — Ascenvy">
+  <meta name="twitter:description" content="Lihat streak, menit, lencana, riwayat sesi, dan playlist gerakanmu. Semua tersimpan di browser—tanpa akun dan tanpa data tubuh.">
+  <meta name="twitter:image" content="https://ascenvy.pages.dev/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ascenvy.pages.dev/progres.html#webpage","url":"https://ascenvy.pages.dev/progres.html","name":"Kemajuan kecil tetap kemajuan.","description":"Lihat streak, menit, lencana, riwayat sesi, dan playlist gerakanmu. Semua tersimpan di browser—tanpa akun dan tanpa data tubuh.","inLanguage":"id-ID","isPartOf":{"@id":"https://ascenvy.pages.dev/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://ascenvy.pages.dev/"},{"@type":"ListItem","position":2,"name":"Kemajuan kecil tetap kemajuan.","item":"https://ascenvy.pages.dev/progres.html"}]}]}</script>
+  <!-- seo:end -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/premium.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('gd-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#111814' : '#fbf7ef');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');</script>
+<style>
+  /* ---------- medali: koleksi gabungan (dasar + tantangan) ---------- */
+  .medal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .medal-tabs { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+  .medal-tabs button { border: 0; background: none; cursor: pointer; white-space: nowrap; font: inherit; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.02em; color: var(--ink-soft); padding: 4px 8px; border-radius: 999px; transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
+  .medal-tabs button[aria-pressed='true'] { background: var(--lime); color: var(--on-accent); }
+  .medal { cursor: pointer; align-content: start; }
+  .medal strong { height: 2.55em; min-height: 2.55em; overflow: hidden; }
+  .medal[hidden] { display: none; }
+  .medal:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .medal__tier { font-size: 0.58rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 800; color: var(--ink-soft); }
+  .medal--common .medal__tier { color: #8a5a20; }
+  .medal--rare .medal__tier { color: #4d5d6d; }
+  .medal--epic .medal__tier { color: #4c7412; }
+  .medal--legendary .medal__tier { color: #7d5605; }
+  html[data-theme='dark'] .medal--common .medal__tier { color: #e0a86a; }
+  html[data-theme='dark'] .medal--rare .medal__tier { color: #c3d3e2; }
+  html[data-theme='dark'] .medal--epic .medal__tier { color: #c3f26a; }
+  html[data-theme='dark'] .medal--legendary .medal__tier { color: #fde047; }
+  .medal__link { font-size: 0.6rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .medal.is-locked .medal__link { color: var(--muted); }
+  .medal--epic.is-earned .medal__shine,
+  .medal--legendary.is-earned .medal__shine { opacity: 1; animation: medalShimmer 5.2s ease-in-out infinite; }
+  .medal--legendary.is-earned .medal__shine { animation-duration: 3.8s; }
+  @keyframes medalShimmer {
+    0%, 68% { opacity: 0; transform: rotate(-24deg) translateX(-30px); }
+    74% { opacity: .9; }
+    100% { opacity: 0; transform: rotate(-24deg) translateX(30px); }
+  }
+  .medal-detail { display: grid; gap: 12px; margin: 0; }
+  .medal-detail__row { display: grid; gap: 3px; }
+  .medal-detail__row dt { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: var(--muted); }
+  .medal-detail__row dd { margin: 0; font-size: 0.86rem; color: var(--ink); line-height: 1.5; }
+  .medal-detail__cta { justify-self: start; margin-top: 2px; }
+  /* grafik: hari aktif selalu lime, hari ini dibedakan ring + label, bukan bar gelap */
+  .bar-col.is-today .bar-col__bar { background: var(--lime); border-color: rgba(63, 98, 18, 0.45); box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.28); }
+  html[data-theme='dark'] .bar-col.is-today .bar-col__bar { border-color: rgba(217, 255, 150, 0.55); box-shadow: 0 0 0 2px rgba(195, 242, 106, 0.22); }
+  .bar-col.is-today .bar-col__label { color: #3f6212; font-weight: 700; }
+  html[data-theme='dark'] .bar-col.is-today .bar-col__label { color: #d9ff96; }
+
+  /* medali: 4 kolom, tinggi tetap per baris, scroll tipis */
+  #medali .medal-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-y: auto;
+    /* gutter selalu disisihkan: scrollbar hilang/timbul tidak lagi mengubah lebar kolom
+       (dulu kartu medali ikut membesar ~2,5px saat filter menyisakan 8 medali) */
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    padding-right: 3px;
+    transition: max-height 0.38s var(--ease-out);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 32, 27, 0.22) transparent;
+  }
+  html[data-theme='dark'] #medali .medal-wall { scrollbar-color: rgba(233, 240, 231, 0.24) transparent; }
+  #medali .medal-wall::-webkit-scrollbar { width: 6px; }
+  #medali .medal-wall::-webkit-scrollbar-track { background: transparent; }
+  #medali .medal-wall::-webkit-scrollbar-thumb { background: rgba(20, 32, 27, 0.2); border-radius: 999px; }
+  html[data-theme='dark'] #medali .medal-wall::-webkit-scrollbar-thumb { background: rgba(233, 240, 231, 0.24); }
+  #medali .medal-wall::-webkit-scrollbar-thumb:hover { background: rgba(20, 32, 27, 0.34); }
+  html[data-theme='dark'] #medali .medal-wall::-webkit-scrollbar-thumb:hover { background: rgba(233, 240, 231, 0.38); }
+  #medali .medal-wall .medal { min-width: 0; }
+  #medali .medal-wall .medal__tier { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  .medal-more {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    margin-top: 10px; padding: 7px 10px;
+    border: 1px solid var(--line); border-radius: 999px; background: none;
+    font: inherit; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--ink-soft); cursor: pointer;
+    transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  }
+  .medal-more:hover { background: var(--paper-2); border-color: var(--stroke); }
+  .medal-more:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .medal-more .ico { width: 13px; height: 13px; transition: transform var(--dur-2) var(--ease-out); }
+  .medal-more[aria-expanded='true'] .ico { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { #medali .medal-wall { transition: none; } .medal-more .ico { transition: none; } }
+
+    /* ---------- "Data kamu": wadah liquid L-shape adaptif ---------- */
+    .progress-layout { position: relative; }
+
+    .data-card {
+      position: absolute;
+      left: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      border-radius: 0;
+      isolation: isolate;
+      --dc-r: 24px;
+      --dc-rf: 26px;
+      --dc-pad: clamp(18px, 2.2vw, 26px);
+      --dc-base-h: 92px;
+      --dc-arm-h: 0px;
+      --dc-arm-x: 0px;
+      --dc-arm-w: 100%;
+      --dc-fill: #EFECE6;
+      --dc-stroke: #E2DDD3;
+    }
+    html[data-theme='dark'] .data-card {
+      --dc-fill: #181F1A;
+      --dc-stroke: rgba(233, 240, 231, 0.14);
+    }
+
+    /* dasar kartu saat flat tetap lega: cairan butuh tinggi minimum */
+    .data-card[data-shape='flat'] { min-height: 172px; }
+
+    .data-card__shape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .data-card__bg { fill: var(--dc-fill); }
+    .data-card__edge {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .data-card__line {
+      fill: none;
+      stroke: var(--dc-stroke);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* metaball: clip di lapisan luar, blur+ambang di lapisan dalam
+       (kalau filter & clip di elemen yang sama, Chrome menggambar blur
+       keluar dari clip sehingga tepi kartu jadi berembun) */
+    .data-card__liquid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      contain: paint;
+      opacity: 0.55;
+    }
+    html[data-theme='dark'] .data-card__liquid { opacity: 0.52; mix-blend-mode: screen; }
+    /* frost: menahan kontras teks di atas cairan */
+    .data-card__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--dc-fill) 45%, transparent);
+    }
+    .data-card__gloss {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 26%);
+    }
+    html[data-theme='dark'] .data-card__gloss {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 30%);
+    }
+    .data-card__goo {
+      position: absolute;
+      inset: 0;
+      filter: url(#data-goo);
+      transform: translateZ(0);
+    }
+    .data-card__blob {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .data-card__blob--cream { background: radial-gradient(circle at 38% 32%, #F3EEE1, #E4DEC9 58%, #DFD9C5 100%); }
+    .data-card__blob--cream2 { background: radial-gradient(circle at 40% 34%, #F7F2E6, #DFD9C5 62%, #D5CEB7 100%); }
+    .data-card__blob--lime { background: radial-gradient(circle at 38% 32%, #EFFDD9, #D9F99D 58%, #BEF264 100%); }
+    .data-card__blob--lime2 { background: radial-gradient(circle at 40% 34%, #F6FFE8, #BEF264 60%, #A3E635 100%); }
+
+    .data-card__content { position: relative; z-index: 3; height: 100%; }
+    .data-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .data-card__head h2 { margin: 0; }
+    .data-card__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 4px 10px 4px 8px;
+      border: 1px solid rgba(20, 32, 27, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #3f6212;
+      white-space: nowrap;
+    }
+    html[data-theme='dark'] .data-card__status {
+      border-color: rgba(195, 242, 106, 0.22);
+      background: rgba(195, 242, 106, 0.14);
+      color: #d9ff96;
+    }
+    .data-card__status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #84cc16;
+      box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.22);
+      animation: dcPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes dcPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.18); }
+      50% { box-shadow: 0 0 0 4px rgba(132, 204, 22, 0.28); }
+    }
+    .data-card__desc {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: color-mix(in srgb, var(--ink) 74%, transparent);
+    }
+    .data-card[data-tight='1'] .data-card__arm { padding-block: 14px; gap: 5px; }
+    .data-card[data-tight='1'] .data-card__head { gap: 5px 8px; }
+    .data-card[data-tight='1'] .data-card__head h2 { font-size: 17px; }
+    .data-card[data-tight='1'] .data-card__desc { font-size: 10.5px; line-height: 1.5; }
+    .data-card[data-tight='1'] .data-card__status { padding: 3px 8px 3px 7px; font-size: 9px; }
+
+    .data-card[data-shape='l'] .data-card__arm {
+      position: absolute;
+      top: 0;
+      left: var(--dc-arm-x);
+      width: var(--dc-arm-w);
+      height: var(--dc-arm-h);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: var(--dc-pad);
+    }
+    .data-card[data-shape='l'] .data-card__base {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--dc-arm-h);
+      height: var(--dc-base-h);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--dc-pad);
+    }
+    .data-card[data-shape='l'][data-side='left'] .data-card__base { justify-content: flex-end; }
+    .data-card[data-shape='l'][data-side='right'] .data-card__base { justify-content: flex-start; }
+
+    .data-card[data-shape='flat'] .data-card__content {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 34px);
+      padding: var(--dc-pad);
+    }
+    .data-card[data-shape='flat'] .data-card__arm {
+      display: grid;
+      gap: 7px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .data-card[data-shape='flat'] .data-card__base { display: flex; flex: 0 0 auto; align-items: center; }
+
+    .data-card .data-actions { display: flex; align-items: center; gap: 8px; }
+    .data-card .data-actions .btn { width: auto; margin: 0; min-height: 40px; }
+    /* label ghost bawaan terlalu pudar di atas #EFECE6 */
+    .data-card .data-actions .btn--ghost { color: var(--ink); }
+    .data-card .data-actions .danger-link { padding: 8px 12px; white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .data-card[data-shape='flat'] .data-card__content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .data-card[data-shape='flat'] .data-card__base { width: 100%; }
+      .data-card .data-actions { flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .data-card__status::before { animation: none; }
+      .data-card__blob { will-change: auto; }
+    }
+
+  </style>
+</head>
+<body data-page="progres">
+  <svg class="liquid-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="data-goo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Ascenvy, kembali ke beranda">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M10 22 22 10M14 10h8v8" fill="none" stroke="#C9F65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="brand-word">Ascen<em class="brand-vy">vy</em></span>
+</a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="main-nav__link" href="mulai.html">Mulai di Sini</a>
+        <a class="main-nav__link" href="gerakan.html">Gerakan</a>
+        <a class="main-nav__link" href="jadwal.html">Jadwal</a>
+        <a class="main-nav__link" href="tantangan.html">Tantangan</a>
+        <a class="main-nav__link is-active" href="progres.html" aria-current="page">Progres</a>
+        <a class="main-nav__link" href="keselamatan.html">Keselamatan</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+        <svg class="ico theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6 7.2 7.2M16.8 16.8 18.4 18.4M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ico theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="streak-pill" data-streak-pill href="progres.html" hidden>
+        <span class="streak-pill__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.4 3.2c.5 3-1.2 4.1-2.4 5.4-1.1 1.2-2 2.4-2 4.1a4 4 0 1 0 8 0c0-1.5-.7-2.6-1.5-3.6-.4 1-.9 1.5-1.6 1.9.3-3.2-.1-5.7-.5-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span data-streak-text>0 hari</span>
+      </a>
+      <a class="btn btn--ink btn--sm header-cta" href="index.html#misi">Mulai 5 menit <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Progres · milikmu sendiri</p>
+        <h1>Kemajuan kecil tetap kemajuan.</h1>
+        <p class="lede">Nggak ada peringkat tubuh, nggak ada perbandingan dengan teman. Yang dicatat hanya kebiasaan: sesi, menit, streak, dan gerakan yang kamu coba.</p>
+      </div>
+    </section>
+
+    <section class="section section--no-top">
+      <div class="wrap" data-progress-page>
+        <div class="overview-grid">
+          <div class="streak-hero">
+            <div class="streak-hero__head">
+              <p class="eyebrow">Streak fleksibel</p>
+              <span class="free-left" data-progress-free>2 hari bebas</span>
+            </div>
+            <div class="streak-hero__main">
+              <strong data-progress-streak>0</strong>
+              <span>hari beruntun</span>
+            </div>
+            <p class="streak-hero__copy">Rekor terbaikmu: <strong data-progress-best>0</strong> hari. Dua hari bebas per minggu otomatis dipakai kalau kamu bolong—streak tetap hidup.</p>
+            <div class="week-dots" data-week-dots aria-label="Aktivitas minggu ini"></div>
+          </div>
+
+          <div class="overview-side">
+            <div class="overview-mini">
+              <div class="mini-stat"><span>Total menit</span><strong data-progress-minutes>0</strong></div>
+              <div class="mini-stat"><span>Sesi</span><strong data-progress-sessions>0</strong></div>
+              <div class="mini-stat"><span>Gerakan</span><strong data-progress-moves>0</strong></div>
+            </div>
+            <div class="rank-card">
+              <span class="rank-card__ico" data-rank-icon aria-hidden="true">🌱</span>
+              <div class="rank-card__body">
+                <span>Level saat ini</span>
+                <strong data-rank-name>Pemula</strong>
+                <div class="mini-progress" aria-hidden="true"><span data-rank-bar style="width:0"></span></div>
+              </div>
+              <span class="rank-card__next" data-rank-next>3 sesi ke Rutin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-layout">
+          <div class="progress-main">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Lanjutkan</h2>
+                <a class="text-link" href="gerakan.html">Katalog <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+              <div data-progress-continue></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Tujuh hari terakhir</h2>
+                <span class="week-card__count">dalam menit</span>
+              </div>
+              <div class="bar-chart" data-week-chart></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Riwayat sesi</h2>
+                <span class="week-card__count">20 terbaru</span>
+              </div>
+              <div data-history></div>
+            </div>
+          </div>
+
+          <div class="progress-side">
+            <div class="panel" id="medali">
+              <div class="panel__head">
+                <div class="medal-head">
+                  <h2>Medali</h2>
+                  <div class="medal-tabs" role="group" aria-label="Filter medali" data-medal-tabs>
+                    <button type="button" data-medal-filter="all" aria-pressed="true">Semua</button>
+                    <button type="button" data-medal-filter="base" aria-pressed="false">Dasar</button>
+                    <button type="button" data-medal-filter="challenge" aria-pressed="false">Tantangan</button>
+                  </div>
+                </div>
+                <span class="week-card__count" data-medal-count>0 dari 16</span>
+              </div>
+              <div class="medal-wall" data-medal-wall2 data-rows="1" aria-label="Koleksi medali"></div>
+              <button class="medal-more" type="button" data-medal-more aria-expanded="false" hidden>
+                <span>Tampilkan lebih banyak</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Playlist</h2>
+                <a class="text-link" href="gerakan.html">Tambah <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+              <div data-playlist-list></div>
+            </div>
+
+            <div class="panel panel--muted data-card" data-data-card data-shape="flat">
+              <svg class="data-card__shape" aria-hidden="true" focusable="false"><path class="data-card__bg" d=""></path></svg>
+              <div class="data-card__liquid" aria-hidden="true"></div>
+              <div class="data-card__veil" aria-hidden="true"></div>
+              <div class="data-card__gloss" aria-hidden="true"></div>
+              <svg class="data-card__edge" aria-hidden="true" focusable="false"><path class="data-card__line" d=""></path></svg>
+              <div class="data-card__content">
+                <div class="data-card__arm">
+                  <div class="data-card__head">
+                    <h2>Data kamu</h2>
+                    <p class="data-card__status" data-liquid-status>Liquid &middot; Seimbang</p>
+                  </div>
+                  <p class="data-card__desc">Progres tersimpan di browser ini. Ekspor CSV untuk menyimpannya, atau hapus semua data untuk mulai bersih.</p>
+                </div>
+                <div class="data-card__base">
+                  <div class="data-actions">
+                    <button class="btn btn--ghost" type="button" data-export>Unduh progres CSV</button>
+                    <button class="danger-link" type="button" data-reset-open>Hapus semua progres</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Ascenvy, kembali ke beranda">
+  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M10 22 22 10M14 10h8v8" fill="none" stroke="#C9F65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="brand-word">Ascen<em class="brand-vy">vy</em></span>
+</a>
+      <p>Mulai dari 5 menit. Tanpa alat, tanpa akun, tanpa drama.</p>
+      <span class="footer-chip">Gratis · tanpa alat</span>
+    </div>
+    <nav class="footer-col" aria-label="Jelajahi">
+      <h2>Jelajahi</h2>
+      <a href="mulai.html">Mulai di Sini</a>
+      <a href="gerakan.html">Katalog gerakan</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+    </nav>
+    <nav class="footer-col" aria-label="Bantuan">
+      <h2>Bantuan</h2>
+      <a href="keselamatan.html">Keselamatan</a>
+      <a href="keselamatan.html#faq">FAQ</a>
+      <a href="keselamatan.html#kontak">Kontak</a>
+      <a href="keselamatan.html#tentang">Tentang situs</a>
+    </nav>
+    <div class="footer-col footer-col--note">
+      <h2>Ingat</h2>
+      <p>Situs ini untuk edukasi kebugaran dasar, bukan pengganti saran medis. Berhenti kalau nyeri, pusing, atau sesak.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-year>2026</span> Ascenvy. Dibuat untuk remaja 13–17 tahun.</p>
+    <p>Dibangun dengan HTML, CSS, dan JavaScript. Tanpa iklan.</p>
+  </div>
+</footer>
+  <nav class="bottom-nav" aria-label="Navigasi cepat">
+  <div class="bottom-nav__inner">
+    <a class="bottom-nav__item" href="index.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5h-6V20H4v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav__item" href="gerakan.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span>Gerakan</span>
+    </a>
+    <a class="bottom-nav__item" href="tantangan.html">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4m0 1h11l-2 3.5L17 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Tantangan</span>
+    </a>
+    <a class="bottom-nav__item is-active" href="progres.html" aria-current="page">
+      <span class="bottom-nav__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7.5" y="12" width="3" height="5" rx="1" fill="currentColor"/><rect x="13" y="8" width="3" height="9" rx="1" fill="currentColor"/><rect x="18" y="5.5" width="2.2" height="11.5" rx="1" fill="currentColor" opacity=".45"/></svg></span>
+      <span>Progres</span>
+    </a>
+  </div>
+</nav>
+
+  <dialog class="modal" id="medal-dialog" aria-labelledby="medal-dialog-title">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow" data-medal-dialog-tier>Medali</p>
+          <h2 id="medal-dialog-title" data-medal-dialog-name>Medali</h2>
+        </div>
+        <button class="modal__close" type="button" data-close-modal aria-label="Tutup dialog">×</button>
+      </div>
+      <dl class="medal-detail">
+        <div class="medal-detail__row"><dt>Cara mendapatkannya</dt><dd data-medal-dialog-how></dd></div>
+        <div class="medal-detail__row"><dt>Status</dt><dd data-medal-dialog-status></dd></div>
+        <div class="medal-detail__row"><dt>Tanggal diraih</dt><dd data-medal-dialog-date></dd></div>
+      </dl>
+      <a class="btn btn--ghost medal-detail__cta" href="tantangan.html" data-medal-dialog-cta hidden>Buka halaman tantangan</a>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="modal__panel modal__panel--danger">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Hapus data</p>
+          <h2 id="reset-title">Mulai dari nol?</h2>
+        </div>
+        <button class="modal__close" type="button" data-close-modal aria-label="Tutup dialog">×</button>
+      </div>
+      <p>Semua sesi, streak, lencana, playlist, dan pilihan level akan dihapus dari browser ini. Tindakan ini tidak bisa dibatalkan.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-close-modal>Batal</button>
+        <button class="btn btn--ink" type="button" data-reset-confirm>Ya, hapus semua</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/progress.js" defer></script>
+  <script src="assets/js/medals.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script>
+  /* ---------- koleksi medali: 8 dasar + 8 tantangan ---------- */
+  (function () {
+    'use strict';
+    const KEY = 'ascenvy_challenge_medals';
+    const DATE_KEY = 'ascenvy_medal_dates';
+
+    const CH = [
+      { id: 'mobilitas', name: 'Mobilitas Pagi', rarity: 'common', glyph: 'wave', how: 'Tuntaskan tantangan 2 menit: putaran sendi dari leher sampai pinggul.' },
+      { id: 'wallsit', name: 'Wall Sit Stabil', rarity: 'common', glyph: 'shield', how: 'Tahan wall sit 45 detik, punggung rata dinding dan lutut 90°.' },
+      { id: 'plank', name: 'Plank 90 Detik', rarity: 'rare', glyph: 'target', how: 'Plank penuh 90 detik dengan pinggul netral dan napas tenang.' },
+      { id: 'squat50', name: '50 Squat Nonstop', rarity: 'rare', glyph: 'pulse', how: '50 squat tempo stabil, total 2,5 menit, tumit menempel lantai.' },
+      { id: 'pushup', name: 'Push-Up 2 Menit', rarity: 'epic', glyph: 'star', how: 'Push-up bersih selama 2 menit nonstop. Versi lutut dihitung.' },
+      { id: 'hollow', name: 'Hollow Superman', rarity: 'epic', glyph: 'flame', how: 'Hollow hold dan superman bergantian 20 detik, total 3 menit.' },
+      { id: 'tabata', name: 'Tabata 4 Menit', rarity: 'legendary', glyph: 'bolt', how: '8 ronde tabata: 20 detik kerja, 10 detik istirahat, total 4 menit.' },
+      { id: 'gauntlet', name: 'Ascenvy Gauntlet', rarity: 'legendary', glyph: 'ten', how: '5 menit nonstop: squat, push-up, mountain climber, glute bridge, plank.' }
+    ];
+
+    const GLYPH = {
+      star: '<path d="m60 30 7.6 16.4 18 2-13.4 12.2 3.6 17.8L60 70.2l-15.8 8.2 3.6-17.8L34.4 48.4l18-2L60 30Z" />',
+      clock: '<circle cx="60" cy="52" r="20" /><path d="M60 40v13l9 6" />',
+      flame: '<path d="M62 28c3 11-5 14-9 20-4 5-6 9-6 14a17 17 0 0 0 34 0c0-7-3-11-7-15-2 4-4 6-7 7 2-11 0-20-5-26Z" />',
+      up: '<path d="M60 70V32M46 46l14-14 14 14M45 76h30" />',
+      compass: '<circle cx="60" cy="52" r="20" /><path d="m68 44-6 12-12 6 6-12 12-6Z" />',
+      bolt: '<path d="M64 26 44 58h13l-3 22 22-34H62l2-20Z" />',
+      ten: '<path d="M60 30 78 42 60 54 42 42 60 30Z" /><path d="M42 54l18 12 18-12" />',
+      check: '<path d="m44 52 12 12 22-24" />',
+      shield: '<path d="M60 30 78 38v14c0 10-8 17-18 20-10-3-18-10-18-20V38l18-8Z" />',
+      wave: '<path d="M38 46c6-8 12-8 18 0s12 8 18 0M38 62c6-8 12-8 18 0s12 8 18 0" />',
+      target: '<circle cx="60" cy="52" r="18" /><circle cx="60" cy="52" r="8" />',
+      pulse: '<path d="M36 52h10l6-12 8 26 6-14h10" />'
+    };
+
+    const LABEL = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+    const TIER = {
+      common: { metal: 'Bronze', ink: '#eab887', ring: ['#f8e4cd', '#cd7f32', '#8a4a19', '#3a1e0a'] },
+      rare: { metal: 'Silver', ink: '#e6eef7', ring: ['#ffffff', '#dbe6f0', '#8fa2b3', '#3c4a57'] },
+      epic: { metal: 'Neon Lime', ink: '#d9ff96', ring: ['#f6ffd9', '#c3f26a', '#7fc21e', '#2f5b14'] },
+      legendary: { metal: 'Mythic Gold', ink: '#ffefaf', ring: ['#fff7cf', '#fde047', '#d19a0f', '#6b4406'] }
+    };
+
+    function readMedals() {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY) || '[]');
+        return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+      } catch (e) { return new Set(); }
+    }
+    function readDates() {
+      try {
+        const v = JSON.parse(localStorage.getItem(DATE_KEY) || '{}');
+        return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+      } catch (e) { return {}; }
+    }
+    function saveDates(map) {
+      try { localStorage.setItem(DATE_KEY, JSON.stringify(map)); } catch (e) { /* storage penuh/diblokir */ }
+    }
+    function fmtDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function tierSvg(m) {
+      const uid = 'pm-' + m.id;
+      const pal = TIER[m.rarity] || TIER.common;
+      const on = m.earned;
+      return `<svg class="medal__svg" viewBox="0 0 120 128" width="96" height="102" role="img" aria-label="Medali ${m.name}${on ? '' : ' (belum terbuka)'}">
+  <defs>
+    <linearGradient id="${uid}-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal.ring[0]}"/><stop offset=".35" stop-color="${pal.ring[1]}"/><stop offset=".62" stop-color="${pal.ring[2]}"/><stop offset="1" stop-color="${pal.ring[3]}"/></linearGradient>
+    <linearGradient id="${uid}-disc" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#16362a"/><stop offset=".55" stop-color="#0f2419"/><stop offset="1" stop-color="#0a1712"/></linearGradient>
+    <linearGradient id="${uid}-rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal.ring[3]}"/><stop offset="1" stop-color="#0d2318"/></linearGradient>
+    <linearGradient id="${uid}-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <clipPath id="${uid}-clip"><circle cx="60" cy="54" r="42"/></clipPath>
+  </defs>
+  <path d="M46 8 60 42 40 46 28 14Z" fill="url(#${uid}-rib)"/>
+  <path d="M74 8 60 42 80 46 92 14Z" fill="url(#${uid}-rib)" opacity=".82"/>
+  <circle class="medal__ring" cx="60" cy="54" r="45" fill="none" stroke="url(#${uid}-ring)" stroke-width="6"/>
+  <circle cx="60" cy="54" r="42" fill="url(#${uid}-disc)"/>
+  <circle cx="60" cy="54" r="33" fill="none" stroke="${pal.ring[1]}" stroke-opacity=".3" stroke-width="1.6"/>
+  <g fill="none" stroke="${pal.ink}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="${on ? '.95' : '.4'}">${GLYPH[m.glyph] || GLYPH.check}</g>
+  <ellipse class="medal__shine" clip-path="url(#${uid}-clip)" cx="40" cy="30" rx="30" ry="18" fill="url(#${uid}-shine)" transform="rotate(-24 40 30)"/>
+  <circle cx="60" cy="54" r="45" fill="none" stroke="${pal.ring[1]}" stroke-opacity="${on ? '.5' : '0'}" stroke-width="2" class="medal__halo"/>
+</svg>`;
+    }
+
+    const state = { filter: 'all', medals: [], expanded: false };
+    const COLS = 4;
+
+    function collect() {
+      const base = (window.MEDALS && MEDALS.evaluate ? MEDALS.evaluate() : []).map((m) => ({
+        id: m.id, name: m.name, glyph: m.glyph, earned: m.earned, group: 'base', rarity: null,
+        tierText: 'Dasar', how: m.desc, key: 'base:' + m.id
+      }));
+      const have = readMedals();
+      const ch = CH.map((c) => ({
+        id: c.id, name: c.name, glyph: c.glyph, rarity: c.rarity, group: 'challenge',
+        earned: have.has(c.id), tierText: LABEL[c.rarity], how: c.how, key: 'challenge:' + c.id
+      }));
+      return base.concat(ch);
+    }
+
+    function card(m) {
+      const cls = 'medal' + (m.earned ? ' is-earned' : ' is-locked') + (m.rarity ? ' medal--' + m.rarity : '');
+      const art = m.group === 'challenge'
+        ? tierSvg(m)
+        : (window.MEDALS && MEDALS.svg ? MEDALS.svg(m, m.earned) : tierSvg({ ...m, rarity: 'epic' }));
+      const link = !m.earned && m.group === 'challenge' ? '<a class="medal__link" href="tantangan.html">Buka tantangan</a>' : '';
+      return `<div class="${cls}" role="button" tabindex="0" data-medal-key="${m.key}" data-group="${m.group}" aria-label="${m.name} — ${m.tierText}${m.earned ? ', terbuka' : ', terkunci'}">${art}<strong>${m.name}</strong><span class="medal__tier">${m.tierText}</span>${link}</div>`;
+    }
+
+    function applyFilter() {
+      const wall = document.querySelector('[data-medal-wall2]');
+      if (!wall) return;
+      wall.querySelectorAll('.medal').forEach((el) => {
+        const wasHidden = el.hidden;
+        const hide = state.filter !== 'all' && el.dataset.group !== state.filter;
+        el.hidden = hide;
+        if (hide || !wasHidden) return;
+        // kartu baru tampil: buang sisa animasi MOTION (opacity 0 / geser 22px) yang
+        // bisa tertinggal kalau reveal terputus, supaya tidak tampil bergeser/membesar
+        el.classList.add('is-in');
+        el.dataset.revealed = '1';   /* cegah reveal MOTION menyusul & menggeser kartu */
+        el.style.transition = 'none';
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.translate = '';
+        el.style.visibility = '';
+        void el.offsetWidth;
+        el.style.transition = '';
+      });
+      wall.scrollTop = 0;
+      layoutWall();
+    }
+
+    function layoutWall() {
+      const wall = document.querySelector('[data-medal-wall2]');
+      if (!wall) return;
+      const cards = [...wall.querySelectorAll('.medal')].filter((c) => !c.hidden);
+      const more = document.querySelector('[data-medal-more]');
+      const rowsWanted = state.expanded ? 2 : 1;
+      const scrollable = cards.length > COLS;
+      if (more) {
+        more.hidden = !scrollable;
+        more.setAttribute('aria-expanded', String(state.expanded));
+        const label = more.querySelector('span');
+        if (label) label.textContent = state.expanded ? 'Tampilkan lebih sedikit' : 'Tampilkan lebih banyak';
+      }
+      if (!scrollable) { wall.style.maxHeight = ''; return; }
+      const cols = Math.max(1, getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length);
+      const lastIdx = Math.min(rowsWanted * cols, cards.length) - 1;
+      // offsetTop/offsetHeight = layout murni, tidak terpengaruh animasi transform MOTION
+      const bottom = cards[lastIdx].offsetTop + cards[lastIdx].offsetHeight - cards[0].offsetTop;
+      // potong di celah antar-baris, supaya baris berikutnya tidak menyembul setengah
+      const gap = parseFloat(getComputedStyle(wall).rowGap) || 0;
+      wall.style.maxHeight = `${Math.ceil(bottom + gap - 1)}px`;
+    }
+
+    function render() {
+      const wall = document.querySelector('[data-medal-wall2]');
+      if (!wall) return;
+      const medals = collect();
+      const dates = readDates();
+      let dirty = false;
+      medals.forEach((m) => { if (m.earned && !dates[m.key]) { dates[m.key] = new Date().toISOString(); dirty = true; } });
+      if (dirty) saveDates(dates);
+      state.medals = medals.map((m) => ({ ...m, date: m.earned ? dates[m.key] : null }));
+      wall.innerHTML = state.medals.map(card).join('');
+      const count = document.querySelector('[data-medal-count]');
+      const earned = state.medals.filter((m) => m.earned).length;
+      if (count) count.textContent = `${earned} dari ${state.medals.length}`;
+      applyFilter();
+      if (window.MOTION && MOTION.observe) MOTION.observe(wall);
+    }
+
+    function openDetail(key) {
+      const m = state.medals.find((x) => x.key === key);
+      const dlg = document.getElementById('medal-dialog');
+      if (!m || !dlg) return;
+      const put = (sel, txt) => { const el = dlg.querySelector(sel); if (el) el.textContent = txt; };
+      put('[data-medal-dialog-tier]', m.group === 'challenge' ? `${LABEL[m.rarity]} · ${TIER[m.rarity].metal}` : 'Medali dasar');
+      put('[data-medal-dialog-name]', m.name);
+      put('[data-medal-dialog-how]', m.how || '');
+      put('[data-medal-dialog-status]', m.earned ? 'Terbuka — sudah masuk koleksi' : 'Terkunci');
+      put('[data-medal-dialog-date]', m.earned ? (fmtDate(m.date) || 'Tidak tercatat') : 'Belum diraih');
+      const cta = dlg.querySelector('[data-medal-dialog-cta]');
+      if (cta) cta.hidden = m.earned || m.group !== 'challenge';
+      if (!dlg.open) {
+        dlg.showModal();
+        document.body.classList.add('modal-open');
+      }
+    }
+
+    function init() {
+      const dlg = document.getElementById('medal-dialog');
+      if (dlg && !dlg.dataset.bound) {
+        dlg.dataset.bound = '1';
+        // sinkronkan kunci scroll lewat atribut open: menangkap tombol tutup, Esc, dan backdrop
+        new MutationObserver(() => {
+          if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+        }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+      }
+      render();
+      const tabs = document.querySelector('[data-medal-tabs]');
+      if (tabs) {
+        tabs.addEventListener('click', (event) => {
+          const btn = event.target.closest('[data-medal-filter]');
+          if (!btn) return;
+          state.filter = btn.dataset.medalFilter;
+          tabs.querySelectorAll('[data-medal-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilter();
+        });
+      }
+      const more = document.querySelector('[data-medal-more]');
+      if (more) {
+        more.addEventListener('click', () => {
+          state.expanded = !state.expanded;
+          document.querySelector('[data-medal-wall2]').scrollTop = 0;
+          layoutWall();
+        });
+      }
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(layoutWall, 120);
+      });
+      window.addEventListener('load', layoutWall);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutWall).catch(() => {});
+    }
+
+    document.addEventListener('click', (event) => {
+      const el = event.target.closest('[data-medal-key]');
+      if (!el || event.target.closest('a')) return;
+      openDetail(el.dataset.medalKey);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const el = event.target.closest('[data-medal-key]');
+      if (!el) return;
+      event.preventDefault();
+      openDetail(el.dataset.medalKey);
+    });
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+  <script>
+  /* ---------- "Data kamu": wadah liquid L-shape adaptif ----------
+     Kartu duduk di dasar kedua kolom. Kalau tinggi kolom beda, badannya
+     memanjang jadi huruf L: lengan naik mengisi ruang kosong kolom pendek,
+     dasar tetap membentang penuh. Jarak (gap) dibaca dari CSS kolom, bukan
+     konstanta. Partikel metaball mengambang tanpa gravitasi di dalam clip L. */
+  (function () {
+    'use strict';
+
+    var layout = document.querySelector('.progress-layout');
+    var main = document.querySelector('.progress-main');
+    var side = document.querySelector('.progress-side');
+    var card = document.querySelector('[data-data-card]');
+    if (!layout || !main || !side || !card) return;
+
+    var pathEl = card.querySelector('.data-card__bg');
+    var lineEl = card.querySelector('.data-card__line');
+    var liquid = card.querySelector('.data-card__liquid');
+    var veilEl = card.querySelector('.data-card__veil');
+    var glossEl = card.querySelector('.data-card__gloss');
+    var clipped = [liquid, veilEl, glossEl];
+    var statusEl = card.querySelector('[data-liquid-status]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var narrow = window.matchMedia('(max-width: 999px)');
+
+    var R = 24;
+    var RF = 26;
+    var MIN_ARM = 64;
+    var BASE_H = 92;
+    var COUNT = 13;
+
+    var gsap = null;  /* di-resolve lazy: GSAP dimuat defer, setelah script inline ini */
+    var cur = { top: 0, armH: 0, w: 0, armW: 0, armX: 0, armLeft: false };
+    var shape = '';
+    var balls = [];
+    var pointer = { x: 0, y: 0, on: false };
+    var lastScroll = window.pageYOffset || 0;
+    var clock = 0;
+    var raf = 0;
+    var visible = true;
+    var queued = 0;
+
+    /* ---- ukur gap asli dari CSS halaman ---- */
+    function gapNow() {
+      var cs = getComputedStyle(side);
+      var g = parseFloat(cs.rowGap || cs.gap);
+      if (!g) {
+        cs = getComputedStyle(layout);
+        g = parseFloat(cs.rowGap || cs.gap);
+      }
+      return g || 12;
+    }
+    /* jarak antar kolom (horizontal) — batas aman radius fillet siku */
+    function colGapNow() {
+      var cs = getComputedStyle(layout);
+      var g = parseFloat(cs.columnGap || cs.gap);
+      return g || gapNow();
+    }
+    function baseH() {
+      var v = parseFloat(getComputedStyle(card).getPropertyValue('--dc-base-h'));
+      return v || BASE_H;
+    }
+
+    /* ---- path ---- */
+    function rectPath(w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      return 'M' + r + ' 0H' + (w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + w + ' ' + r +
+        'V' + (h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - r) + ' ' + h +
+        'H' + r + 'A' + r + ' ' + r + ' 0 0 1 0 ' + (h - r) + 'V' + r +
+        'A' + r + ' ' + r + ' 0 0 1 ' + r + ' 0Z';
+    }
+    /* lengan selalu digambar di kanan, dicerminkan kalau mengisi kiri */
+    function lPath(w, h, a, x0, r, f) {
+      return 'M' + (x0 + r) + ' 0' +
+        'H' + (w - r) +
+        'A' + r + ' ' + r + ' 0 0 1 ' + w + ' ' + r +
+        'V' + (h - r) +
+        'A' + r + ' ' + r + ' 0 0 1 ' + (w - r) + ' ' + h +
+        'H' + r +
+        'A' + r + ' ' + r + ' 0 0 1 0 ' + (h - r) +
+        'V' + (a + r) +
+        'A' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + a +
+        'H' + (x0 - f) +
+        'A' + f + ' ' + f + ' 0 0 1 ' + x0 + ' ' + (a - f) +
+        'V' + r +
+        'A' + r + ' ' + r + ' 0 0 1 ' + (x0 + r) + ' 0Z';
+    }
+
+    function paint() {
+      var w = cur.w;
+      var bh = baseH();
+      var armH = cur.armH;
+      var h = armH + bh;
+      var d, mirror = '';
+      if (shape === 'l' && armH > 2) {
+        var wallX = cur.armLeft ? (w - cur.armW) : cur.armX;
+        /* fillet siku harus muat di gutter: kalau radiusnya lebih besar dari
+           jarak antar kolom, busur masuk ke panel sebelah dan garisnya
+           menyilang border panel itu (sudut terlihat rusak) */
+        var f = Math.min(RF, Math.max(6, colGapNow() - 1), Math.max(6, armH - R - 4));
+        d = lPath(w, h, armH, wallX, R, f);
+        if (cur.armLeft) mirror = 'translate(' + w + ' 0) scale(-1 1)';
+        card.style.setProperty('--dc-arm-h', armH + 'px');
+        card.style.setProperty('--dc-arm-x', (cur.armLeft ? 0 : cur.armX) + 'px');
+        card.style.setProperty('--dc-arm-w', cur.armW + 'px');
+        card.style.height = h + 'px';
+      } else {
+        var fh = Math.max(172, card.offsetHeight);
+        if (card.offsetHeight < fh) card.style.height = fh + 'px';
+        d = rectPath(w, fh, R);
+      }
+      card.style.top = cur.top + 'px';
+      card.style.width = w + 'px';
+      pathEl.setAttribute('d', d);
+      pathEl.setAttribute('transform', mirror);
+      if (lineEl) {
+        lineEl.setAttribute('d', d);
+        lineEl.setAttribute('transform', mirror);
+      }
+      /* clip ditempel langsung ke tiap lapisan (path() CSS), bukan url(#id):
+         referensi lintas-elemen bisa gagal di beberapa mesin → cairan hilang */
+      var cssClip = 'path("' + d + '")';
+      for (var ci = 0; ci < clipped.length; ci++) {
+        var cl = clipped[ci];
+        if (!cl) continue;
+        cl.style.clipPath = cssClip;
+        cl.style.webkitClipPath = cssClip;
+        cl.style.transform = mirror ? 'scaleX(-1)' : '';
+      }
+    }
+
+    function reserve() {
+      /* lengan mengisi ruang kosong di samping kolom pendek, jadi hanya dasar
+         yang butuh ruang baru; kalau ikut dihitung, footer terdorong sejauh lengan */
+      var h = shape === 'l' ? baseH() : card.offsetHeight;
+      layout.style.paddingBottom = Math.round(gapNow() + h) + 'px';
+    }
+
+    /* ---- layout ---- */
+    function sync(animate) {
+      gsap = window.gsap || null;
+      /* offsetTop/offsetHeight, bukan getBoundingClientRect: reveal animation
+         memakai translateY(22px) sehingga rect ikut bergeser dan gap salah ukur */
+      var w = layout.clientWidth;
+      if (!w) return;
+
+      var gap = gapNow();
+      var mh = main.offsetHeight;
+      var sh = side.offsetHeight;
+      var mBottom = main.offsetTop + mh;
+      var sBottom = side.offsetTop + sh;
+      var diff = Math.abs(mh - sh);
+      var tallerBottom = Math.max(mBottom, sBottom);
+      var shortBottom = Math.min(mBottom, sBottom);
+
+      if (narrow.matches || diff < gap + MIN_ARM) {
+        if (shape !== 'flat') {
+          shape = 'flat';
+          card.dataset.shape = 'flat';
+          card.removeAttribute('data-side');
+          cur.armH = 0;
+          if (statusEl) statusEl.textContent = 'Liquid \u00b7 Seimbang';
+        }
+        cur.top = tallerBottom + gap;
+        cur.w = w;
+        card.removeAttribute('data-tight');
+        card.style.height = 'auto';
+        paint();
+        if (animate && gsap && !reduce.matches) {
+          gsap.fromTo(card, { y: 8 }, { y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+        }
+      } else {
+        var armLeft = mh < sh;
+        var armW = Math.round(armLeft ? main.offsetWidth : side.offsetWidth);
+        var armX = armLeft ? 0 : side.offsetLeft;
+        var armH = diff;
+        var top = Math.round(shortBottom + gap);
+
+        if (shape !== 'l') {
+          shape = 'l';
+          card.dataset.shape = 'l';
+          cur.armH = armH;
+          cur.top = top;
+        }
+        card.dataset.side = armLeft ? 'left' : 'right';
+        if (statusEl) statusEl.textContent = 'Liquid \u00b7 Mengisi Ruang ' + (armLeft ? 'Kiri' : 'Kanan');
+        card.setAttribute('data-tight', armH < 168 ? '1' : '0');
+
+        cur.w = w;
+        cur.armW = armW;
+        cur.armX = armX;
+        cur.armLeft = armLeft;
+
+        var need = Math.abs(cur.armH - armH) > 0.5 || Math.abs(cur.top - top) > 0.5;
+        if (animate && gsap && !reduce.matches && need) {
+          gsap.to(cur, {
+            armH: armH, top: top, duration: 0.7, ease: 'power3.out', overwrite: true,
+            onUpdate: function () { paint(); reserve(); }
+          });
+        } else {
+          cur.armH = armH;
+          cur.top = top;
+          paint();
+        }
+      }
+      reserve();
+      syncCount();
+      sizeBalls();
+    }
+
+    /* tambah/buang bola mengikuti luas kartu, tanpa membangun ulang semuanya */
+    function syncCount() {
+      if (!balls.length) return;
+      var want = wantBalls();
+      var goo = balls[0].el.parentElement;
+      while (balls.length > want) {
+        var last = balls.pop();
+        if (last.el.parentElement) last.el.parentElement.removeChild(last.el);
+      }
+      while (balls.length < want) {
+        var i = balls.length;
+        var el = document.createElement('span');
+        el.className = 'data-card__blob data-card__blob--' + COLORS[i % 4];
+        goo.appendChild(el);
+        var fx = (i * 0.618) % 1;
+        var fy = (i * 0.381 + 0.17) % 1;
+        var g = armBounds();
+        balls.push({
+          el: el,
+          x: (0.08 + 0.84 * fx) * g.w,
+          y: (0.1 + 0.8 * fy) * g.h,
+          vx: Math.cos(i * 2.1) * 0.4,
+          vy: Math.sin(i * 1.7) * 0.4,
+          r: 24,
+          ph: i * 1.37
+        });
+      }
+    }
+
+    function schedule(animate) {
+      if (queued) return;
+      queued = requestAnimationFrame(function () {
+        queued = 0;
+        sync(animate !== false);
+      });
+    }
+
+    /* ---- partikel metaball ---- */
+    var COLORS = ['lime', 'cream', 'lime2', 'lime2', 'cream2', 'lime'];
+    function sizeBalls() {
+      if (!balls.length) return;
+      var field = armBounds().h || 220;
+      var base = Math.max(14, Math.min(52, cur.w * 0.032, field * 0.32));
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i];
+        b.r = base * (0.66 + (i % 5) * 0.17);
+        b.el.style.width = (b.r * 2) + 'px';
+        b.el.style.height = (b.r * 2) + 'px';
+      }
+    }
+
+    /* kartu besar butuh lebih banyak partikel, kalau tidak terlihat kosong */
+    function wantBalls() {
+      var g = armBounds();
+      return Math.max(12, Math.min(30, Math.round((g.w * g.h) / 16000)));
+    }
+
+    function initBalls() {
+      if (!liquid) return;
+      var goo = document.createElement('div');
+      goo.className = 'data-card__goo';
+      liquid.appendChild(goo);
+      var h = armBounds().h || 220;
+      var total = wantBalls();
+      for (var i = 0; i < total; i++) {
+        var el = document.createElement('span');
+        el.className = 'data-card__blob data-card__blob--' + COLORS[i % 4];
+        goo.appendChild(el);
+        var fx = (i * 0.618) % 1;
+        var fy = (i * 0.381 + 0.17) % 1;
+        balls.push({
+          el: el,
+          x: (0.08 + 0.84 * fx) * (cur.w || 400),
+          y: (0.1 + 0.8 * fy) * h,
+          vx: Math.cos(i * 2.1) * 0.4,
+          vy: Math.sin(i * 1.7) * 0.4,
+          r: 24,
+          ph: i * 1.37
+        });
+      }
+      sizeBalls();
+      if (reduce.matches) {
+        for (var k = 0; k < balls.length; k++) drawBall(balls[k]);
+      }
+    }
+
+    function drawBall(b) {
+      var s = 1 + Math.sin(clock * 0.0011 + b.ph) * 0.05;
+      b.el.style.transform = 'translate3d(' + (b.x - b.r).toFixed(1) + 'px,' +
+        (b.y - b.r).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+    }
+
+    function armBounds() {
+      var w = cur.w;
+      var armH = shape === 'l' ? cur.armH : 0;
+      var ax0 = cur.armLeft ? 0 : (w - cur.armW);
+      var ax1 = cur.armLeft ? cur.armW : w;
+      var h = armH > 0 ? armH + baseH() : Math.max(172, card.offsetHeight);
+      return { w: w, h: h, armH: armH, ax0: ax0, ax1: ax1 };
+    }
+
+    function clampBall(b, g) {
+      if (b.y - b.r < 0) { b.y = b.r; if (b.vy < 0) b.vy = -b.vy * 0.68; }
+      if (b.y + b.r > g.h) { b.y = g.h - b.r; if (b.vy > 0) b.vy = -b.vy * 0.68; }
+      var inArmX = b.x > g.ax0 && b.x < g.ax1;
+      if (g.armH > 0 && !inArmX && b.y - b.r < g.armH) {
+        b.y = g.armH + b.r;
+        if (b.vy < 0) b.vy = -b.vy * 0.62;
+      }
+      if (g.armH > 0 && b.y < g.armH) {
+        if (b.x < g.ax0 + b.r) { b.x = g.ax0 + b.r; if (b.vx < 0) b.vx = -b.vx * 0.72; }
+        if (b.x > g.ax1 - b.r) { b.x = g.ax1 - b.r; if (b.vx > 0) b.vx = -b.vx * 0.72; }
+      } else {
+        if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx = -b.vx * 0.72; }
+        if (b.x > g.w - b.r) { b.x = g.w - b.r; if (b.vx > 0) b.vx = -b.vx * 0.72; }
+      }
+    }
+
+    function step(dt) {
+      var g = armBounds();
+      var damp = Math.pow(0.988, dt);
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i];
+        b.vx += Math.sin(clock * 0.0006 + b.ph) * 0.012 * dt;
+        b.vy += Math.cos(clock * 0.0007 + b.ph * 1.3) * 0.012 * dt;
+        if (pointer.on) {
+          var dx = b.x - pointer.x, dy = b.y - pointer.y;
+          var d2 = dx * dx + dy * dy;
+          var reach = 118 + b.r;
+          if (d2 < reach * reach && d2 > 1) {
+            var d = Math.sqrt(d2);
+            var f = (1 - d / reach) * 0.85;
+            b.vx += (dx / d) * f * dt;
+            b.vy += (dy / d) * f * dt;
+          }
+        }
+        var sp = Math.hypot(b.vx, b.vy);
+        if (sp > 5) { b.vx = b.vx / sp * 5; b.vy = b.vy / sp * 5; }
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.vx *= damp;
+        b.vy *= damp;
+        clampBall(b, g);
+        drawBall(b);
+      }
+    }
+
+    function loop(ts) {
+      raf = 0;
+      if (!cur.w || !balls.length || reduce.matches || !visible) return;
+      var dt = Math.min(2.2, Math.max(0.2, (ts - (loop.prev || ts)) / 16.6667));
+      loop.prev = ts;
+      clock = ts;
+      step(dt);
+      raf = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (raf || reduce.matches) return;
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      loop.prev = 0;
+    }
+
+    /* ---- interaksi ---- */
+    function onScroll() {
+      var y = window.pageYOffset || 0;
+      var dy = y - lastScroll;
+      lastScroll = y;
+      if (!dy || reduce.matches || !balls.length) return;
+      var k = Math.max(-12, Math.min(12, dy * 0.08));
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i];
+        b.vy += k * (0.55 + (i % 3) * 0.22);
+        b.vx += (i % 2 ? 1 : -1) * Math.abs(k) * 0.33;
+      }
+    }
+
+    function onMove(e) {
+      if (reduce.matches) return;
+      var r = card.getBoundingClientRect();
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
+      pointer.on = true;
+    }
+    function onLeave() { pointer.on = false; }
+
+    function onDown(e) {
+      if (reduce.matches || !balls.length) return;
+      var r = card.getBoundingClientRect();
+      var px = e.clientX - r.left, py = e.clientY - r.top;
+      pointer.x = px; pointer.y = py; pointer.on = true;
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i];
+        var dx = b.x - px, dy = b.y - py;
+        var d = Math.hypot(dx, dy) || 0.001;
+        if (d < 260) {
+          var f = (1 - d / 260) * 15;
+          b.vx += (dx / d) * f;
+          b.vy += (dy / d) * f;
+        }
+      }
+      start();
+    }
+
+    /* ---- boot ---- */
+    function boot() {
+      initBalls();
+      sync(false);
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () { schedule(true); });
+        ro.observe(main);
+        ro.observe(side);
+        ro.observe(layout);
+      }
+      window.addEventListener('resize', function () { schedule(true); });
+      if (narrow.addEventListener) narrow.addEventListener('change', function () { schedule(true); });
+      if (reduce.addEventListener) reduce.addEventListener('change', function () {
+        if (reduce.matches) stop(); else start();
+      });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerdown', onDown);
+      card.addEventListener('pointerleave', onLeave);
+      document.addEventListener('gd:change', function () { schedule(true); });
+      window.addEventListener('load', function () { schedule(false); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedule(false); }).catch(function () {});
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          if (visible) start(); else stop();
+        }, { rootMargin: '120px' }).observe(card);
+      }
+      if (!reduce.matches) start();
+    }
+
+    window.DATA_LIQUID = {
+      sync: function (animate) { sync(animate); },
+      gap: gapNow,
+      geom: function () {
+        return { shape: shape, top: cur.top, w: cur.w, armH: cur.armH, armW: cur.armW, armLeft: cur.armLeft, count: balls.length };
+      },
+      probe: function () {
+        return balls.map(function (b) {
+          return { x: +b.x.toFixed(1), y: +b.y.toFixed(1), vx: +b.vx.toFixed(2), vy: +b.vy.toFixed(2) };
+        });
+      },
+      running: function () { return !!raf; }
+    };
+
+    boot();
+  })();
+  </script>
+
+  <!-- CSV: BOM UTF-8 + pemisah titik koma + desimal koma; menimpa handler bawaan -->
+  <script>
+  (function () {
+    var btn = document.querySelector('[data-export]');
+    if (!btn) return;
+
+    /* buang enter/tab dan spasi ganda supaya satu sel tetap satu baris */
+    function clean(text) {
+      return String(text == null ? '' : text)
+        .replace(/[\r\n\t]+/g, ' ')
+        .replace(/ {2,}/g, ' ')
+        .trim();
+    }
+
+    /* nilai teks selalu dibungkus kutip ganda; kutip di dalam jadi dua */
+    function cell(text) {
+      return '"' + clean(text).replace(/"/g, '""') + '"';
+    }
+
+    /* angka murni tanpa kutip: desimal pakai koma, tanpa pemisah ribuan */
+    function num(value) {
+      if (value == null || value === '') return '';
+      var n = Number(value);
+      if (!isFinite(n)) return '';
+      return String(Math.round(n * 1000) / 1000).replace('.', ',');
+    }
+
+    /* tanggal lokal YYYY-MM-DD; toISOString() bisa mundur sehari di WIB */
+    function dayKey(raw) {
+      var d = raw instanceof Date ? raw : new Date(raw);
+      if (isNaN(d.getTime())) return clean(raw);
+      var m = d.getMonth() + 1;
+      var day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+    }
+
+    function pick(source, keys) {
+      for (var i = 0; i < keys.length; i++) {
+        if (source[keys[i]] != null && source[keys[i]] !== '') return source[keys[i]];
+      }
+      return null;
+    }
+
+    function rows() {
+      var GD = window.GD;
+      var sessions = (GD && GD.state && GD.state.sessions) || [];
+      var hasKm = sessions.some(function (s) { return s && pick(s, ['km', 'jarak', 'distance']) != null; });
+      var hasKkal = sessions.some(function (s) { return s && pick(s, ['kkal', 'kalori', 'calories']) != null; });
+
+      var head = ['Tanggal', 'Gerakan', 'Durasi (menit)', 'Jenis', 'Catatan'];
+      if (hasKm) head.push('Jarak (km)');
+      if (hasKkal) head.push('Kalori (kkal)');
+
+      /* nilai angka tanpa kutip supaya Excel menghitungnya sebagai angka */
+      var out = [head.map(cell).join(';')];
+
+      sessions.forEach(function (s) {
+        if (!s) return;
+        var movement = GD && GD.getMovement ? GD.getMovement(s.movement) : null;
+        var row = [
+          cell(dayKey(s.date)),
+          cell(movement ? movement.name : (s.movement || '-')),
+          num(s.minutes),
+          cell(s.kind || '-'),
+          cell(pick(s, ['note', 'notes', 'catatan']) || '')
+        ];
+        if (hasKm) row.push(num(pick(s, ['km', 'jarak', 'distance'])));
+        if (hasKkal) row.push(num(pick(s, ['kkal', 'kalori', 'calories'])));
+        out.push(row.join(';'));
+      });
+
+      /* CRLF: baris baru standar Excel */
+      return out.join('\r\n') + '\r\n';
+    }
+
+    function build() { return '\uFEFF' + rows(); }
+
+    window.CSV_PROGRES = { build: build, rows: rows };
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest || !target.closest('[data-export]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      var GD = window.GD;
+      if (!GD || !GD.state.sessions.length) {
+        if (GD && GD.toast) GD.toast('Belum ada sesi untuk diekspor.', { type: 'warn' });
+        return;
+      }
+
+      var name = 'ascenvy-progres-' + dayKey(new Date()) + '.csv';
+      var content = build();
+      if (GD.downloadFile) {
+        GD.downloadFile(name, content, 'text/csv;charset=utf-8');
+      } else {
+        var url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+      if (GD.toast) GD.toast('CSV diunduh: siap dibuka di Excel & Google Sheets.');
+    }, true);
+  })();
+  </script>
+</body>
+</html>

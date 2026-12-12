@@ -1,0 +1,13 @@
+# Dependencies & build caches
+node_modules/
+.wrangler/
+dist/
+build/
+.DS_Store
+*.log
+*.tmp
+*.bak
+*~
+.env
+.env.*
+!.env.example

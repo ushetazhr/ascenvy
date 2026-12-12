@@ -1,0 +1,37 @@
+{
+  "slug": "bird-dog",
+  "name": "Bird Dog",
+  "subtitle": "Seimbang tanpa goyah",
+  "category": "Inti",
+  "level": "Pemula",
+  "minutes": 5,
+  "dose": "2 set × 8 per sisi",
+  "focus": "Inti & keseimbangan",
+  "equipment": "Matras atau handuk",
+  "youtube": "",
+  "goal": "Melatih inti, keseimbangan, dan koordinasi antara tangan dan kaki yang berlawanan, sambil menjaga punggung tetap netral.",
+  "steps": [
+    "Posisi merangkak: tangan di bawah bahu, lutut di bawah pinggul, punggung netral.",
+    "Kencangkan perut. Angkat satu tangan lurus ke depan dan kaki berlawanan lurus ke belakang.",
+    "Jaga pinggul tetap rata—jangan miring. Pandangan ke lantai, leher netral.",
+    "Tahan 2–3 detik, turunkan perlahan, lalu ganti sisi. Lakukan 8 kali per sisi, 2 set.",
+    "Kalau goyah, angkat tangan dan kaki secara bergantian saja, atau letakkan lutut di lantai."
+  ],
+  "mistakes": [
+    "Pinggul miring ke satu sisi—angkat lebih rendah dan pelan.",
+    "Punggung melengkung—kencangkan perut sebelum mengangkat.",
+    "Kaki diangkat terlalu tinggi—cukup sejajar dengan badan.",
+    "Terburu-buru—gerakan lambat justru melatih kontrol lebih baik."
+  ],
+  "tips": [
+    "Letakkan lutut di lantai kalau pinggul mulai miring, lalu ulangi dengan lebih pelan.",
+    "Tatap satu titik di lantai agar lebih stabil.",
+    "Hentikan set sebelum gerakan mulai goyah."
+  ],
+  "quiz": [
+    "Pinggulku tetap rata saat mengangkat.",
+    "Aku tidak melengkungkan punggung.",
+    "Gerakanku lambat dan terkontrol."
+  ],
+  "safety": "Berhenti jika punggung atau bahu terasa nyeri. Jangan angkat kaki lebih tinggi dari yang bisa kamu kontrol."
+}
